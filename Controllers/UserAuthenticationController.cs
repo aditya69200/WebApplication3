@@ -1,0 +1,93 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using WebApplication3.Models.Domain.Dto;
+using WebApplication3.Repositories.Abstract;
+
+
+namespace WebApplication3.Controllers
+{
+    public class UserAuthenticationController : Controller
+    {
+       private readonly IUserAuthenticationService _userAuthenticationService;
+        public UserAuthenticationController(IUserAuthenticationService service)
+        {
+            this._userAuthenticationService = service;
+           
+        }
+       
+
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Login(LoginModel model)
+        {
+            if(!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var result = await _userAuthenticationService.LoginAsync(model);
+            if(result.StatusCode==1)
+            {
+                return RedirectToAction("Display","Dashboard");
+            }
+            else
+            {
+                TempData["msg"] = result.Message;
+                return RedirectToAction(nameof(Login));
+            }
+        }
+        [Authorize]
+        public async Task Logout()
+        { 
+            await _userAuthenticationService.LogoutAsync();
+        }
+        public async Task<IActionResult> Reg()
+        {
+            var model = new RegistrationModel
+            {
+                Username = "Sarthak5",
+                name = "Aditya Kulshrestha",
+                email = "Aditya692002@gmail.com",
+                password = "Sarthak@123"
+            };
+            model.role = "Admin";
+            var result = await _userAuthenticationService.RegistraionAsync(model);
+            return Ok(result);
+        }
+        public IActionResult Registration()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Registration(RegistrationModel model)
+        {
+            if(!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            model.role = "user";
+            var result = await _userAuthenticationService.RegistraionAsync(model);
+            TempData["msg"]=result.Message;
+            return RedirectToAction(nameof(Registration));
+
+        }
+        public IActionResult ResisterSeller()
+        {
+            return View();
+        }
+        public async Task<IActionResult> ResisterSeller(RegistrationModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            model.role = "Seller";
+            var result = await _userAuthenticationService.RegistraionAsync(model);
+            TempData["msg"] = result.Message;
+            return RedirectToAction(nameof(Registration));
+        }
+
+    }
+}

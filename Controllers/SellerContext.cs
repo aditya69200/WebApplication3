@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using WebApplication3.Models.SellerModels;
+
+namespace WebApplication3.Controllers // Preferably move this to a separate folder like Data or Context
+{
+    public class SellerContext : DbContext
+    {
+        public SellerContext(DbContextOptions<SellerContext> options)
+        : base(options)
+        {
+
+        }
+        public DbSet<productmasterdata> ProductMasterData { get; set; }
+
+
+
+    }
+}
