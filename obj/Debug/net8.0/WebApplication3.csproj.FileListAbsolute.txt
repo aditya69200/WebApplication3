@@ -268,3 +268,4 @@ D:\abc\WebApplication3\obj\Debug\net8.0\refint\WebApplication3.dll
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.pdb
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.genruntimeconfig.cache
 D:\abc\WebApplication3\obj\Debug\net8.0\ref\WebApplication3.dll
+D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.sourcelink.json

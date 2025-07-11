@@ -63,11 +63,11 @@ namespace WebApplication3.Controllers
         [HttpPost]
         public async Task<IActionResult> Registration(RegistrationModel model)
         {
-            if(!ModelState.IsValid)
+            model.role = "user";
+            if (ModelState.IsValid)
             {
                 return View(model);
             }
-            model.role = "user";
             var result = await _userAuthenticationService.RegistraionAsync(model);
             TempData["msg"]=result.Message;
             return RedirectToAction(nameof(Registration));
@@ -77,13 +77,14 @@ namespace WebApplication3.Controllers
         {
             return View();
         }
+        [HttpPost]
         public async Task<IActionResult> ResisterSeller(RegistrationModel model)
         {
-            if (!ModelState.IsValid)
+            model.role = "Seller";
+            if (ModelState.IsValid)
             {
                 return View(model);
             }
-            model.role = "Seller";
             var result = await _userAuthenticationService.RegistraionAsync(model);
             TempData["msg"] = result.Message;
             return RedirectToAction(nameof(Registration));
