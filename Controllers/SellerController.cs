@@ -10,7 +10,10 @@ namespace WebApplication3.Controllers
         {
             _context = pdata;
         }
-
+        public IActionResult getseller()
+        {
+            return View();
+        }
 
     }
 }

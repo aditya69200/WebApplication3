@@ -252,6 +252,7 @@ D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.csproj.CoreCompileInputs
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.MvcApplicationPartsAssemblyInfo.cache
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.RazorAssemblyInfo.cache
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.RazorAssemblyInfo.cs
+D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.sourcelink.json
 D:\abc\WebApplication3\obj\Debug\net8.0\staticwebassets.build.json
 D:\abc\WebApplication3\obj\Debug\net8.0\staticwebassets.development.json
 D:\abc\WebApplication3\obj\Debug\net8.0\staticwebassets\msbuild.WebApplication3.Microsoft.AspNetCore.StaticWebAssets.props
@@ -268,4 +269,3 @@ D:\abc\WebApplication3\obj\Debug\net8.0\refint\WebApplication3.dll
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.pdb
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.genruntimeconfig.cache
 D:\abc\WebApplication3\obj\Debug\net8.0\ref\WebApplication3.dll
-D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.sourcelink.json

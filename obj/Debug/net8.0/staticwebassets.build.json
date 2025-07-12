@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "zH9FQEhroWL5aMSKuNCpk1/NGXxuSW+q9K0y0o64xeI=",
+  "Hash": "RSzkfmR7T/gmrRaKVctXxawS2h/J98eYRsrd/HSPI00=",
   "Source": "WebApplication3",
   "BasePath": "_content/WebApplication3",
   "Mode": "Default",
@@ -15994,6 +15994,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\assets\\libs\\wnumb\\wNumb.min.js"
+    },
+    {
+      "Identity": "D:\\abc\\WebApplication3\\wwwroot\\assets\\Logos\\Ecomm-Logo.png",
+      "SourceId": "WebApplication3",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\abc\\WebApplication3\\wwwroot\\",
+      "BasePath": "_content/WebApplication3",
+      "RelativePath": "assets/Logos/Ecomm-Logo.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\Logos\\Ecomm-Logo.png"
     },
     {
       "Identity": "D:\\abc\\WebApplication3\\wwwroot\\css\\site.css",

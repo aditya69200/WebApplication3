@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebApplication3.Controllers
 {
-    [Authorize(Roles ="User")]
+    [Authorize(Roles ="user")]
    
     public class DashboardController : Controller
     {

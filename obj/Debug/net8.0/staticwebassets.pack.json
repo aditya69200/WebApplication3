@@ -5,6 +5,10 @@
       "PackagePath": "staticwebassets\\WebApplication3.bundle.scp.css"
     },
     {
+      "Id": "D:\\abc\\WebApplication3\\wwwroot\\assets\\Logos\\Ecomm-Logo.png",
+      "PackagePath": "staticwebassets\\assets\\Logos\\Ecomm-Logo.png"
+    },
+    {
       "Id": "D:\\abc\\WebApplication3\\wwwroot\\assets\\css\\app.min.css",
       "PackagePath": "staticwebassets\\assets\\css\\app.min.css"
     },

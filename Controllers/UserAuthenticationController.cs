@@ -28,7 +28,7 @@ namespace WebApplication3.Controllers
                 return View(model);
             }
             var result = await _userAuthenticationService.LoginAsync(model);
-            if(result.StatusCode==1)
+            if (result.StatusCode == 1 && User.IsInRole("user")) 
             {
                 return RedirectToAction("Display","Dashboard");
             }
