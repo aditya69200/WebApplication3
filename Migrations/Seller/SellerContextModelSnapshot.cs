@@ -125,6 +125,10 @@ namespace WebApplication3.Migrations.Seller
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("picture")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("ProductId");
 
                     b.HasIndex("UserId");

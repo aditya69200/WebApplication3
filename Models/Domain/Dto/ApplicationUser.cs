@@ -6,7 +6,7 @@ namespace WebApplication3.Models.Domain.Dto
     public class ApplicationUser:IdentityUser
     {
         public string name {  get; set; }
-        public ICollection<productmasterdata> Products { get; set; }
+      
 
     }
 }

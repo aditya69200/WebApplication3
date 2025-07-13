@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "RSzkfmR7T/gmrRaKVctXxawS2h/J98eYRsrd/HSPI00=",
+  "Hash": "aGizgRmHZhqy026MUlzPaLCqAc863VvpPkmrsw71nCs=",
   "Source": "WebApplication3",
   "BasePath": "_content/WebApplication3",
   "Mode": "Default",
@@ -12118,6 +12118,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\assets\\images\\users\\avatar-9.jpg"
+    },
+    {
+      "Identity": "D:\\abc\\WebApplication3\\wwwroot\\assets\\images\\users\\Avtar-1.jpg",
+      "SourceId": "WebApplication3",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\abc\\WebApplication3\\wwwroot\\",
+      "BasePath": "_content/WebApplication3",
+      "RelativePath": "assets/images/users/Avtar-1.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\assets\\images\\users\\Avtar-1.jpg"
     },
     {
       "Identity": "D:\\abc\\WebApplication3\\wwwroot\\assets\\images\\users\\multi-user.jpg",

@@ -32,6 +32,10 @@ namespace WebApplication3.Controllers
             {
                 return RedirectToAction("Display","Dashboard");
             }
+            else if(result.StatusCode == 1 && User.IsInRole("Seller"))
+            {
+                return RedirectToAction("ProductAddForm", "Seller");
+            }
             else
             {
                 TempData["msg"] = result.Message;

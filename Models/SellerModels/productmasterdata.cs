@@ -30,6 +30,8 @@ namespace WebApplication3.Models.SellerModels
 
         public bool IsActive { get; set; } = true;
 
+        public string picture { get; set; }
+
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime? UpdatedAt { get; set; }

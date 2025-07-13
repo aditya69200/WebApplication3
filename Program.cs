@@ -21,6 +21,14 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<DatabaseContext>().AddDefaultTokenProviders();
 builder.Services.ConfigureApplicationCookie(op => op.LoginPath = "/UserAuthentication/Login");
 builder.Services.AddScoped<IUserAuthenticationService,UserAuthenticationService>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30); // Set session timeout
+    options.SlidingExpiration = true; // Extend session if user is active
+    options.LoginPath = "/UserAuthentication/Login"; // optional
+    options.AccessDeniedPath = "/Account/AccessDenied"; // optional
+});
 var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {

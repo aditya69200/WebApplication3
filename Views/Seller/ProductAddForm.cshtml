@@ -1,0 +1,102 @@
+﻿@model WebApplication3.Models.SellerModels.productmasterdata
+
+<form asp-action="ProductAddForm" asp-controller="Seller" method="post" enctype="multipart/form-data">
+    <div class="main-content">
+        <div class="page-content">
+            <div class="container-fluid">
+                <div class="row gy-4">
+
+                    <!-- Product Name -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="ProductName" class="form-label">Product Name</label>
+                            <input type="text" asp-for="ProductName" class="form-control" required />
+                            <span asp-validation-for="ProductName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="Description" class="form-label">Description</label>
+                            <input type="text" asp-for="Description" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="Price" class="form-label">Price</label>
+                            <input type="number" asp-for="Price" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="Category" class="form-label">Category</label>
+                            <select asp-for="Category" class="form-control">
+                                <option value="">-- Select Category --</option>
+                                <option value="Clothes">Clothes</option>
+                                <option value="Shoes">Shoes</option>
+                                <option value="Ornaments">Ornaments</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Laptops">Laptops</option>
+                                <option value="Other Electronics">Other Electronics</option>
+                                <option value="Watches">Watches</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+                    </div>
+
+
+                    <!-- Brand -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="Brand" class="form-label">Brand</label>
+                            <input asp-for="Brand" class="form-control" />
+                            <span asp-validation-for="Brand" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Available -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="QuantityAvailable" class="form-label">Quantity Available</label>
+                            <input asp-for="QuantityAvailable" class="form-control" type="number" />
+                            <span asp-validation-for="QuantityAvailable" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <!-- Is Active -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div class="form-check mt-4">
+                            <input asp-for="IsActive" class="form-check-input" />
+                            <label class="form-check-label" asp-for="IsActive">Is Active</label>
+                        </div>
+                    </div>
+
+                    <!-- Product Image 1 -->
+                    <div class="col-xxl-3 col-md-6">
+                        <div>
+                            <label for="ProductImage" class="form-label">Upload Product Image 1</label>
+                            <input type="file" class="form-control" name="ProductImage" accept="image/*" />
+                        </div>
+                    </div>
+
+                    <!-- Product Image 2 -->
+                   
+
+                    <!-- Submit Button -->
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary mt-3">Add Product</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
