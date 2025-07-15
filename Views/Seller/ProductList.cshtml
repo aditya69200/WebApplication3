@@ -1,0 +1,75 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Product List - Particular User</title>
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" />
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+
+</head>
+<body>
+    <h2>Product List (Server Side)</h2>
+
+    <table id="productTable" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Brand</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+                <th>Picture</th>
+            </tr>
+        </thead>
+    </table>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#productTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '/Seller/ProductListpp', // Change controller name
+                    type: 'GET'
+                },
+                columns: [
+                    { data: 'productName' },
+                    { data: 'description' },
+                    { data: 'category' },
+                    { data: 'brand' },
+                    { data: 'price' },
+                    { data: 'quantityAvailable' },
+                    { data: 'isActive' },
+                    { data: 'createdAt' },
+                    { data: 'updatedAt' },
+                    {
+                        data: 'picture',
+                        render: function (data, type, row) {
+                            if (data) {
+                                return '<img src="data:image/jpeg;base64,' + data + '" width="50" height="50"/>';
+                            } else {
+                                return 'No Image';
+                            }
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

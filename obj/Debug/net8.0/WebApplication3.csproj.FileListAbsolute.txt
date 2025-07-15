@@ -11,6 +11,7 @@ D:\abc\WebApplication3\bin\Debug\net8.0\Azure.Identity.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\BouncyCastle.Cryptography.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\Humanizer.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\MailKit.dll
+D:\abc\WebApplication3\bin\Debug\net8.0\Microsoft.AspNet.Identity.Core.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
@@ -86,6 +87,7 @@ D:\abc\WebApplication3\bin\Debug\net8.0\System.Configuration.ConfigurationManage
 D:\abc\WebApplication3\bin\Debug\net8.0\System.Drawing.Common.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\System.Formats.Asn1.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\abc\WebApplication3\bin\Debug\net8.0\System.Linq.Dynamic.Core.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\System.Memory.Data.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\System.Reflection.MetadataLoadContext.dll
 D:\abc\WebApplication3\bin\Debug\net8.0\System.Runtime.Caching.dll
@@ -269,4 +271,3 @@ D:\abc\WebApplication3\obj\Debug\net8.0\refint\WebApplication3.dll
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.pdb
 D:\abc\WebApplication3\obj\Debug\net8.0\WebApplication3.genruntimeconfig.cache
 D:\abc\WebApplication3\obj\Debug\net8.0\ref\WebApplication3.dll
-D:\abc\WebApplication3\bin\Debug\net8.0\Microsoft.AspNet.Identity.Core.dll

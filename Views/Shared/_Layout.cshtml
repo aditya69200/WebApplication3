@@ -762,6 +762,9 @@
                                         <li class="nav-item">
                                             <a asp-action="/SellerController/ProductAddForm" class="nav-link" data-key="t-analytics"> ProductMasterData </a>
                                         </li>
+                                        <li class="nav-item">
+                                            <a asp-action="/SellerController/AllRegisterSeller" class="nav-link" data-key="t-analytics"> All Resister sellers</a>
+                                        </li>
                                     }
                                     <li class="nav-item">
                                         <a href="dashboard-analytics.html" class="nav-link" data-key="t-analytics"> Analytics </a>
@@ -1775,7 +1778,7 @@
         <!-- Start right Content here -->
         <!-- ============================================================== -->
         <div class="main-content">
-        @RenderBody();
+            @RenderBody();
 
         </div>
         <!-- end main content-->
@@ -1805,6 +1808,7 @@
     
 
     <!-- JAVASCRIPT -->
+    @section Scripts {
     <script src="~/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="~/assets/libs/simplebar/simplebar.min.js"></script>
     <script src="~/assets/libs/node-waves/waves.min.js"></script>
@@ -1821,9 +1825,13 @@
 
     <!-- Dashboard init -->
     <script src="~/assets/js/pages/dashboard-analytics.init.js"></script>
+   
 
     <!-- App js -->
     <script src="~/assets/js/app.js"></script>
+    }
+    @RenderSection("Scripts", required: false)
+    
 </body>
 
 
