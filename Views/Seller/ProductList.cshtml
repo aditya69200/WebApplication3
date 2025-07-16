@@ -1,8 +1,4 @@
-﻿@{
-    Layout = null;
-}
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -19,9 +15,14 @@
 
 </head>
 <body>
-    <h2>Product List (Server Side)</h2>
+    <div class="main-content">
 
-    <table id="productTable" class="display" style="width:100%">
+        <div class="page-content">
+            <div class="container-fluid">
+
+                  <h2>Product List</h2>
+
+                   <table id="productTable" class="display" style="width:100%">
         <thead>
             <tr>
                 <th>Product Name</th>
@@ -37,6 +38,9 @@
             </tr>
         </thead>
     </table>
+           </div>
+        </div>
+     </div>
 
     <script type="text/javascript">
         $(document).ready(function () {
