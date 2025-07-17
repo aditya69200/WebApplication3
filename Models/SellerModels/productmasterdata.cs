@@ -39,9 +39,6 @@ namespace WebApplication3.Models.SellerModels
         [Required]
         public string UserId { get; set; }
 
-        [ForeignKey("UserId")]
-        public ApplicationUser User { get; set; }
-
 
     }
 }
