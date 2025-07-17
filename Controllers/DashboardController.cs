@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNet.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Dynamic.Core;
+using WebApplication3.Models.Domain.Dto;
 
 namespace WebApplication3.Controllers
 {
@@ -10,9 +12,11 @@ namespace WebApplication3.Controllers
     public class DashboardController : Controller
     {
         private readonly SellerContext _context;
-        public DashboardController(SellerContext context)
+        private readonly DatabaseContext _dbContext;
+        public DashboardController(SellerContext context, DatabaseContext dbcontext)
         {
             this._context = context;
+            this._dbContext = dbcontext;
         }
         public IActionResult Display()
         {
@@ -85,10 +89,15 @@ namespace WebApplication3.Controllers
                 })
             });
         }
-        public IActionResult kkt(int id)
+        public IActionResult ProductInfodata(int Productid)
         {
+            var userId= _context.ProductMasterData.Where(p => p.ProductId == Productid).Select(p => p.UserId).FirstOrDefault();
+            var users = _dbContext.Users.Select(u => new { u.Id, u.name, u.Email }).Where(u=>u.Id==userId).ToList();
+            ViewBag.username = users[0].name;
+            
+
             var data = _context.ProductMasterData
-                .Where(p => p.ProductId == id)
+                .Where(p => p.ProductId == Productid)
                 .Select(p => new
                 {
                     p.ProductId,
@@ -109,8 +118,10 @@ namespace WebApplication3.Controllers
                 return NotFound();
             }
 
-            return View(data);
+            ViewBag.ProductData = data;
+            return View("productInfo");
         }
+
         public IActionResult productInfo()
         {
             return View();

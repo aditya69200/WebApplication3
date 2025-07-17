@@ -7,6 +7,7 @@
     .card {
         transition: transform 0.2s, box-shadow 0.2s;
         border-radius: 15px;
+        overflow:hidden;
     }
 
         .card:hover {
@@ -15,10 +16,12 @@
         }
 
     .card-img-top {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
         border-top-left-radius: 15px;
         border-top-right-radius: 15px;
-        object-fit: cover;
-        height: 200px;
+        display: block;
         overflow: hidden;
     }
 </style>
@@ -121,7 +124,7 @@
                 $('.product-card').off('click').on('click', function (e) {
                     if (!$(e.target).hasClass('add-to-cart-btn')) {
                         var id = $(this).data('id');
-                        window.location.href = '/Dashboard/ProductInfo?productId=' + id;
+                        window.location.href = '/Dashboard/ProductInfodata?productId=' + id;
                     }
                 });
 
