@@ -77,6 +77,22 @@ namespace WebApplication3.Migrations.Seller
 
                     b.ToTable("ProductMasterData");
                 });
+
+            modelBuilder.Entity("WebApplication3.Models.UserModel.CartItem", b =>
+                {
+                    b.Property<string>("cartid")
+                        .HasColumnType("nvarchar(450)");
+                    b.Property<string>("UserId")
+                       .IsRequired()
+                       .HasColumnType("nvarchar(max)");
+                    b.Property<int>("ProductId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("cartid");
+
+                    b.ToTable("CartItems");
+                });
 #pragma warning restore 612, 618
         }
     }

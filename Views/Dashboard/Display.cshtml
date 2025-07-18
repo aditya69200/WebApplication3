@@ -1,149 +1,131 @@
-﻿<link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.css">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+﻿<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-<script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
 
 <style>
     .card {
-        transition: transform 0.2s, box-shadow 0.2s;
+        transition: transform 0.3s, box-shadow 0.3s;
         border-radius: 15px;
-        overflow:hidden;
+        overflow: hidden;
+        background: #ffffff;
     }
 
         .card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
         }
 
     .card-img-top {
         width: 100%;
-        height: 300px;
+        height: 250px;
         object-fit: cover;
-        border-top-left-radius: 15px;
-        border-top-right-radius: 15px;
-        display: block;
+    }
+
+    .search-box {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
         overflow: hidden;
+    }
+
+    .main-content {
+        background: #f9f9f9;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #333;
     }
 </style>
 
 <div class="main-content">
+    <div class="container my-4">
+        <h2 class="mb-4 text-center">Our Product Collection</h2>
 
-    <div class="page-content">
-        <div class="container-fluid">
-
-            <div class="container my-4">
-    <h2 class="mb-4">All Products</h2>
-
-    <!-- Search and Filter -->
-    <div class="row mb-3">
-        <div class="col-md-6">
-            <input type="text" id="customSearch" class="form-control" placeholder="Search products...">
+        <!-- Search -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group search-box">
+                    <input type="text" id="customSearch" class="form-control" placeholder="Search products...">
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+            </div>
         </div>
-        <!-- Optional: category filter -->
-        <div class="col-md-3">
-            <select id="categoryFilter" class="form-select">
-                <option value="">All Categories</option>
-                <option value="Shoes">Shoes</option>
-                <option value="Watch">Watch</option>
-                <option value="Bag">Bag</option>
-            </select>
-        </div>
-        <div class="col-md-3 text-end">
-            <button id="searchBtn" class="btn btn-primary w-100">Search</button>
-        </div>
-    </div>
 
-    <!-- Hidden DataTable -->
-    <table id="hiddenTable" class="display" style="display: none;">
-        <thead>
-            <tr>
-                <th>ProductName</th>
-                <th>Description</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Picture</th>
-            </tr>
-        </thead>
-    </table>
-
-    <!-- Cards -->
-    <div id="cardContainer" class="row g-4 mt-2"></div>
-</div>
-        </div>
+        <!-- Product Cards -->
+        <div id="cardContainer" class="row g-4"></div>
     </div>
 </div>
 
 <script>
-    $(document).ready(function () {
-        var searchText = '';
-        var categoryFilter = '';
+    var allProducts = [];
 
-        var table = $('#hiddenTable').DataTable({
-            processing: true,
-            serverSide: true,
-            ajax: {
-                url: '/Dashboard/productmania',
-                type: 'GET',
-                data: function (d) {
-                    d.search.value = searchText;
-                    d.category = categoryFilter;
-                }
-            },
-            columns: [
-                { data: 'productId' },
-                { data: 'productName' },
-                { data: 'description' },
-                { data: 'category' },
-                { data: 'price' },
-                { data: 'picture' }
-            ],
-            drawCallback: function () {
-                var data = table.rows({ page: 'current' }).data();
-                $('#cardContainer').empty();
+    function renderCards(products) {
+        $('#cardContainer').empty();
+        if (products.length === 0) {
+            $('#cardContainer').html('<p class="text-center">No products found.</p>');
+            return;
+        }
 
-                $.each(data, function (index, item) {
-                    var imgSrc = item.picture && item.picture.length > 50
-                        ? 'data:image/png;base64,' + item.picture
-                        : 'https://via.placeholder.com/300x200.png?text=No+Image';
+        $.each(products, function (index, item) {
+            var imgSrc = item.picture && item.picture.length > 50
+                ? 'data:image/png;base64,' + item.picture
+                : 'https://via.placeholder.com/300x250.png?text=No+Image';
 
-                    var cardHtml = `
-                            <div class="col-md-3">
-                                <div class="card h-100 shadow-sm product-card" data-id="${item.productId}">
-                                    <img src="${imgSrc}" class="card-img-top" alt="Product Image">
-                                    <div class="card-body">
-                                        <h5 class="card-title">${item.productName}</h5>
-                                        <p class="fw-bold">₹ ${parseFloat(item.price).toFixed(2)}</p>
-                                        <button class="btn btn-success w-100 mt-2 add-to-cart-btn">Add to Cart</button>
-                                    </div>
-                                </div>
-                            </div>`;
-                    $('#cardContainer').append(cardHtml);
-                });
+            var cardHtml = `
+                    <div class="col-md-3">
+                        <div class="card h-100 shadow-sm product-card" data-id="${item.productId}">
+                            <img src="${imgSrc}" class="card-img-top" alt="Product Image">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">${item.productName}</h5>
+                                <p class="fw-bold text-primary">₹ ${parseFloat(item.price).toFixed(2)}</p>
+                                <button class="btn btn-success w-100 mt-auto add-to-cart-btn">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>`;
+            $('#cardContainer').append(cardHtml);
+        });
 
-                // ✅ Card click (except button) → productInfo redirect
-                $('.product-card').off('click').on('click', function (e) {
-                    if (!$(e.target).hasClass('add-to-cart-btn')) {
-                        var id = $(this).data('id');
-                        window.location.href = '/Dashboard/ProductInfodata?productId=' + id;
-                    }
-                });
-
-                // ✅ Add to cart button click (no page redirect)
-                $('.add-to-cart-btn').off('click').on('click', function (e) {
-                    e.stopPropagation();
-                    var id = $(this).closest('.product-card').data('id');
-                    alert('Added Product ID ' + id + ' to cart!');
-                    window.location.href = '/Dashboard/UserCart?productId=' + id;
-                    // ✅ you can replace alert with AJAX cart API call
-                });
+        $('.product-card').off('click').on('click', function (e) {
+            if (!$(e.target).hasClass('add-to-cart-btn')) {
+                var id = $(this).data('id');
+                window.location.href = '/Dashboard/ProductInfodata?productId=' + id;
             }
         });
 
+        $('.add-to-cart-btn').off('click').on('click', function (e) {
+            e.stopPropagation();
+            var id = $(this).closest('.product-card').data('id');
+            alert('Added Product ID ' + id + ' to cart!');
+            window.location.href = '/Dashboard/UserCart?productId=' + id;
+        });
+    }
+
+    $(document).ready(function () {
+        // Initial load
+        $.ajax({
+            url: '/Dashboard/productmania',
+            type: 'GET',
+            success: function (data) {
+                allProducts = data.data || data; // handle both {data:[]} or [] response
+                renderCards(allProducts);
+            }
+        });
         $('#searchBtn').click(function () {
-            searchText = $('#customSearch').val();
-            categoryFilter = $('#categoryFilter').val();
-            table.draw();
+            var searchText = $('#customSearch').val().trim().toLowerCase();
+
+            if (searchText === "") {
+                // Reload all products
+                renderCards(allProducts);
+            } else {
+                // Filter products
+                var filtered = allProducts.filter(function (item) {
+                    return item.productName.toLowerCase().includes(searchText) ||
+                        item.description.toLowerCase().includes(searchText) ||
+                        item.category.toLowerCase().includes(searchText);
+                });
+                renderCards(filtered);
+            }
         });
     });
 </script>
-
