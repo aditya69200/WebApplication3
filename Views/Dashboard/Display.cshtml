@@ -97,9 +97,12 @@
             e.stopPropagation();
             var id = $(this).closest('.product-card').data('id');
             alert('Added Product ID ' + id + ' to cart!');
-            window.location.href = '/Dashboard/UserCart?productId=' + id;
+            window.location.href = '/Dashboard/AddDataShopingCart?productId=' + id;
         });
     }
+
+
+    
 
     $(document).ready(function () {
         // Initial load

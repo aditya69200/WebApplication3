@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNet.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Filters;
 using System.Linq.Dynamic.Core;
 using WebApplication3.Models.Domain.Dto;
+using WebApplication3.Models.UserModel;
 
 namespace WebApplication3.Controllers
 {
@@ -127,6 +128,64 @@ namespace WebApplication3.Controllers
             return View();
         }
 
+        public IActionResult AddDataShopingCart(int productId)
+        {
+            var product = _context.ProductMasterData.FirstOrDefault(p => p.ProductId == productId);
+            if (product == null)
+            {
+                return NotFound("Product not found.");
+            }
+
+            var cartsItems = new cartsitems
+            {
+                cartid = Guid.NewGuid().ToString(),
+                ProductId= productId.ToString(),
+                UserId = User.Identity.GetUserId() // Ensure your Identity setup provides User ID
+            };
+
+            _context.Set<cartsitems>().Add(cartsItems);
+            _context.SaveChanges();
+
+            return RedirectToAction("UserCart");
+        }
+
+        public IActionResult UserCart()
+        {
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var list = (from cart in _context.CartsItems
+                        join product in _context.ProductMasterData
+                        on cart.ProductId equals product.ProductId.ToString()
+                        where cart.UserId == userId
+                        select new
+                        {
+                            cart.CartId,
+                            cart.ProductId,
+                            product.ProductName,
+                            product.Price
+                        }).ToList();
+
+            ViewBag.CartItems = list;
+
+            return View();
+        }
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (!string.IsNullOrEmpty(userId))
+            {
+                ViewBag.CartCount = _context.CartsItems.Count(c => c.UserId == userId);
+            }
+            else
+            {
+                ViewBag.CartCount = 0;
+            }
+            base.OnActionExecuting(context);
+        }
 
     }
 }

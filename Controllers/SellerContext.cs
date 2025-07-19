@@ -13,14 +13,11 @@ namespace WebApplication3.Controllers // Preferably move this to a separate fold
         }
         public DbSet<productmasterdata> ProductMasterData { get; set; }
 
-        public DbSet<CartItem> CartItems { get; set; }
+       public DbSet<cartsitems> CartsItems { get; set; }
 
 
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<CartItem>().HasKey(c => c.cartid);
-        }
+      
 
     }
 }

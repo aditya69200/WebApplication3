@@ -10,10 +10,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<SellerContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("sonn")));
 
 builder.Services.AddDbContext<DatabaseContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("sonn")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("conn")));
 // Configure the HTTP request pipeline.
 
 //for identity

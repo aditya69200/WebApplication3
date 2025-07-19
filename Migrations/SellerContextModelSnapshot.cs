@@ -8,7 +8,7 @@ using WebApplication3.Controllers;
 
 #nullable disable
 
-namespace WebApplication3.Migrations.Seller
+namespace WebApplication3.Migrations
 {
     [DbContext(typeof(SellerContext))]
     partial class SellerContextModelSnapshot : ModelSnapshot
@@ -78,20 +78,22 @@ namespace WebApplication3.Migrations.Seller
                     b.ToTable("ProductMasterData");
                 });
 
-            modelBuilder.Entity("WebApplication3.Models.UserModel.CartItem", b =>
+            modelBuilder.Entity("WebApplication3.Models.UserModel.cartsitems", b =>
                 {
-                    b.Property<string>("cartid")
+                    b.Property<string>("CartId")
                         .HasColumnType("nvarchar(450)");
-                    b.Property<string>("UserId")
-                       .IsRequired()
-                       .HasColumnType("nvarchar(max)");
-                    b.Property<int>("ProductId")
-                        .ValueGeneratedOnAdd()
+
+                    b.Property<string>("ProductId")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("cartid");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("CartItems");
+                    b.HasKey("CartId");
+
+                    b.ToTable("CartsItems");
                 });
 #pragma warning restore 612, 618
         }

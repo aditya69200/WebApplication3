@@ -42,10 +42,11 @@ namespace WebApplication3.Controllers
                 return RedirectToAction(nameof(Login));
             }
         }
-        [Authorize]
-        public async Task Logout()
-        { 
+       
+        public async Task<IActionResult> Logout()
+        {
             await _userAuthenticationService.LogoutAsync();
+            return RedirectToAction( "Login", "UserAuthentication"); // Redirects to Account/Login
         }
         public async Task<IActionResult> Reg()
         {
