@@ -256,113 +256,42 @@
                                             <h5 class="mb-3">Your Cart is Empty!</h5>
                                             <a href="apps-ecommerce-products.html" class="btn btn-success w-md mb-3">Shop Now</a>
                                         </div>
-                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
-                                            <div class="d-flex align-items-center">
-                                                <img src="~/assets/images/products/img-1.png" class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="mt-0 mb-1 fs-14">
-                                                        <a href="apps-ecommerce-product-details.html" class="text-reset">
-                                                            Branded
-                                                            T-Shirts
-                                                        </a>
-                                                    </h6>
-                                                    <p class="mb-0 fs-12 text-muted">
-                                                        Quantity: <span>10 x $32</span>
-                                                    </p>
-                                                </div>
-                                                <div class="px-2">
-                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">320</span></h5>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i class="ri-close-fill fs-16"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
 
-                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
-                                            <div class="d-flex align-items-center">
-                                                <img src="~/assets/images/products/img-2.png" class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="mt-0 mb-1 fs-14">
-                                                        <a href="apps-ecommerce-product-details.html" class="text-reset">Bentwood Chair</a>
-                                                    </h6>
-                                                    <p class="mb-0 fs-12 text-muted">
-                                                        Quantity: <span>5 x $18</span>
-                                                    </p>
-                                                </div>
-                                                <div class="px-2">
-                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">89</span></h5>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i class="ri-close-fill fs-16"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                       
+                                            
+                                            @for (int i = 0; i < ViewBag.CartItems.Count; i++)
+                                            {
+                                                var item = ViewBag.CartItems[i];
 
-                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
-                                            <div class="d-flex align-items-center">
-                                                <img src="~/assets/images/products/img-3.png" class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="mt-0 mb-1 fs-14">
-                                                        <a href="apps-ecommerce-product-details.html" class="text-reset">
-                                                            Borosil Paper Cup
-                                                        </a>
-                                                    </h6>
-                                                    <p class="mb-0 fs-12 text-muted">
-                                                        Quantity: <span>3 x $250</span>
-                                                    </p>
-                                                </div>
-                                                <div class="px-2">
-                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">750</span></h5>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i class="ri-close-fill fs-16"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                                <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
+                                                    <div class="d-flex align-items-center">
+                                                   @*  <img src="data:image/jpeg;base64,@item.Picture"> *@
 
-                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
-                                            <div class="d-flex align-items-center">
-                                                <img src="~/assets/images/products/img-6.png" class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="mt-0 mb-1 fs-14">
-                                                        <a href="apps-ecommerce-product-details.html" class="text-reset">
-                                                            Gray
-                                                            Styled T-Shirt
-                                                        </a>
-                                                    </h6>
-                                                    <p class="mb-0 fs-12 text-muted">
-                                                        Quantity: <span>1 x $1250</span>
-                                                    </p>
+                                                        <div class="flex-grow-1">
+                                                            <h6 class="mt-0 mb-1 fs-14">
+                                                                <a href="#" class="text-reset">
+                                                                    @item.ProductName
+                                                                </a>
+                                                            </h6>
+                                                            <p class="mb-0 fs-12 text-muted">
+                                                                Quantity: <span>1 x ₹@item.Price</span> <!-- If you have quantity you can replace '1' -->
+                                                            </p>
+                                                        </div>
+                                                        <div class="px-2">
+                                                            <h5 class="m-0 fw-normal">₹<span class="cart-item-price">@item.Price</span></h5>
+                                                        </div>
+                                                        <div class="ps-2">
+                                                            <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn">
+                                                                <i class="ri-close-fill fs-16"></i>
+                                                            </button>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div class="px-2">
-                                                    <h5 class="m-0 fw-normal">$ <span class="cart-item-price">1250</span></h5>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i class="ri-close-fill fs-16"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                            }
 
-                                        <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
-                                            <div class="d-flex align-items-center">
-                                                <img src="~/assets/images/products/img-5.png" class="me-3 rounded-circle avatar-sm p-2 bg-light" alt="user-pic">
-                                                <div class="flex-grow-1">
-                                                    <h6 class="mt-0 mb-1 fs-14">
-                                                        <a href="apps-ecommerce-product-details.html" class="text-reset">Stillbird Helmet</a>
-                                                    </h6>
-                                                    <p class="mb-0 fs-12 text-muted">
-                                                        Quantity: <span>2 x $495</span>
-                                                    </p>
-                                                </div>
-                                                <div class="px-2">
-                                                    <h5 class="m-0 fw-normal">$<span class="cart-item-price">990</span></h5>
-                                                </div>
-                                                <div class="ps-2">
-                                                    <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn"><i class="ri-close-fill fs-16"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        
+
+                                       
                                     </div>
                                 </div>
                                 <div class="p-3 border-bottom-0 border-start-0 border-end-0 border-dashed border" id="checkout-elem">

@@ -21,6 +21,29 @@ namespace WebApplication3.Controllers
         }
         public IActionResult Display()
         {
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            var cartItems = (from cart in _context.CartsItems
+                             join product in _context.ProductMasterData
+                             on cart.ProductId equals product.ProductId.ToString()
+                             where cart.UserId == userId
+                             select new
+                             {
+                                 cart.CartId,
+                                 cart.ProductId,
+                                 product.ProductName,
+                                 product.Price,
+                                 product.picture
+                             }).ToList();
+
+
+
+            ViewBag.CartItems = cartItems;
+
             return View();
         }
         [HttpGet]
@@ -157,19 +180,22 @@ namespace WebApplication3.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var list = (from cart in _context.CartsItems
-                        join product in _context.ProductMasterData
-                        on cart.ProductId equals product.ProductId.ToString()
-                        where cart.UserId == userId
-                        select new
-                        {
-                            cart.CartId,
-                            cart.ProductId,
-                            product.ProductName,
-                            product.Price
-                        }).ToList();
+            var cartItems = (from cart in _context.CartsItems
+                             join product in _context.ProductMasterData
+                             on cart.ProductId equals product.ProductId.ToString()
+                             where cart.UserId == userId
+                             select new
+                             {
+                                 cart.CartId,
+                                 cart.ProductId,
+                                 product.ProductName,
+                                 product.Price,
+                                 product.picture
+                             }).ToList();
 
-            ViewBag.CartItems = list;
+            
+
+            ViewBag.CartItems = cartItems;
 
             return View();
         }
