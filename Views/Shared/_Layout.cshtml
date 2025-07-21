@@ -1,7 +1,4 @@
-﻿@{
-    Layout = null;
-}
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable">
 
 
@@ -160,72 +157,12 @@
                     <div class="d-flex align-items-center">
 
 
+                        @{
+                            var currentUrl = Context.Request.Path.ToString().ToLower();
+                        }
 
-                        <div class="dropdown topbar-head-dropdown ms-1 header-item">
-                            <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class='bx bx-category-alt fs-22'></i>
-                            </button>
-                            <div class="dropdown-menu dropdown-menu-lg p-0 dropdown-menu-end">
-                                <div class="p-3 border-top-0 border-start-0 border-end-0 border-dashed border">
-                                    <div class="row align-items-center">
-                                        <div class="col">
-                                            <h6 class="m-0 fw-semibold fs-15"> Web Apps </h6>
-                                        </div>
-                                        <div class="col-auto">
-                                            <a href="#!" class="btn btn-sm btn-soft-info">
-                                                View All Apps
-                                                <i class="ri-arrow-right-s-line align-middle"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="p-2">
-                                    <div class="row g-0">
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/github.png" alt="Github">
-                                                <span>GitHub</span>
-                                            </a>
-                                        </div>
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/bitbucket.png" alt="bitbucket">
-                                                <span>Bitbucket</span>
-                                            </a>
-                                        </div>
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/dribbble.png" alt="dribbble">
-                                                <span>Dribbble</span>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <div class="row g-0">
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/dropbox.png" alt="dropbox">
-                                                <span>Dropbox</span>
-                                            </a>
-                                        </div>
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/mail_chimp.png" alt="mail_chimp">
-                                                <span>Mail Chimp</span>
-                                            </a>
-                                        </div>
-                                        <div class="col">
-                                            <a class="dropdown-icon-item" href="#!">
-                                                <img src="~/assets/images/brands/slack.png" alt="slack">
-                                                <span>Slack</span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
+                        @if (User.IsInRole("user") && currentUrl.Contains("/dashboard/display"))
+                        {
                         <div class="dropdown topbar-head-dropdown ms-1 header-item">
                             <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" id="page-header-cart-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false">
                                 <i class='bx bx-shopping-bag fs-22'></i>
@@ -257,37 +194,34 @@
                                             <a href="apps-ecommerce-products.html" class="btn btn-success w-md mb-3">Shop Now</a>
                                         </div>
 
-                                       
-                                            
+
+
                                             @for (int i = 0; i < ViewBag.CartItems.Count; i++)
                                             {
                                                 var item = ViewBag.CartItems[i];
 
                                                 <div class="d-block dropdown-item dropdown-item-cart text-wrap px-3 py-2">
                                                     <div class="d-flex align-items-center">
-                                                   @*  <img src="data:image/jpeg;base64,@item.Picture"> *@
-
                                                         <div class="flex-grow-1">
                                                             <h6 class="mt-0 mb-1 fs-14">
-                                                                <a href="#" class="text-reset">
-                                                                    @item.ProductName
-                                                                </a>
+                                                                <a href="#" class="text-reset">@item.ProductName</a>
                                                             </h6>
                                                             <p class="mb-0 fs-12 text-muted">
-                                                                Quantity: <span>1 x ₹@item.Price</span> <!-- If you have quantity you can replace '1' -->
+                                                                Quantity: <span>1 x ₹@item.Price</span>
                                                             </p>
                                                         </div>
                                                         <div class="px-2">
                                                             <h5 class="m-0 fw-normal">₹<span class="cart-item-price">@item.Price</span></h5>
                                                         </div>
                                                         <div class="ps-2">
-                                                            <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn">
+                                                            <button type="button" class="btn btn-icon btn-sm btn-ghost-secondary remove-item-btn" data-cartid="@item.CartId">
                                                                 <i class="ri-close-fill fs-16"></i>
                                                             </button>
                                                         </div>
                                                     </div>
                                                 </div>
                                             }
+
 
                                         
 
@@ -302,12 +236,13 @@
                                         </div>
                                     </div>
 
-                                    <a href="apps-ecommerce-checkout.html" class="btn btn-success text-center w-100">
+                                    <a href="/Dashboard/UserCart" class="btn btn-success text-center w-100">
                                         Checkout
                                     </a>
                                 </div>
                             </div>
                         </div>
+                        }
 
                         <div class="ms-1 header-item d-none d-sm-flex">
                             <button type="button" class="btn btn-icon btn-topbar btn-ghost-secondary rounded-circle" data-toggle="fullscreen">
@@ -792,7 +727,7 @@
                                                     <a href="apps-ecommerce-cart.html" class="nav-link" data-key="t-shopping-cart"> Shopping Cart </a>
                                                 </li>
                                                 <li class="nav-item">
-                                                    <a href="apps-ecommerce-checkout.html" class="nav-link" data-key="t-checkout"> Checkout </a>
+                                                    <a href="/Dashboard/UserCart" class="nav-link" data-key="t-checkout"> Checkout </a>
                                                 </li>
                                                 <li class="nav-item">
                                                     <a href="apps-ecommerce-sellers.html" class="nav-link" data-key="t-sellers"> Sellers </a>
@@ -1723,6 +1658,24 @@
 
    
 
+    <script>
+        $(document).on('click', '.remove-item-btn', function () {
+            var cartId = $(this).data('cartid');
+
+            $.ajax({
+                type: 'POST',
+                url: '/Dashboard/DeleteCart',
+                data: { cartId: cartId },
+                success: function (response) {
+                    alert('Item removed from cart');
+                    location.reload(); // or you can remove item from DOM
+                },
+                error: function () {
+                    alert('Error while deleting item');
+                }
+            });
+        });
+    </script>
 
 
     <!-- JAVASCRIPT -->

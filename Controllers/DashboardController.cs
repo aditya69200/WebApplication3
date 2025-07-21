@@ -169,8 +169,22 @@ namespace WebApplication3.Controllers
             _context.Set<cartsitems>().Add(cartsItems);
             _context.SaveChanges();
 
-            return RedirectToAction("UserCart");
+            return RedirectToAction("Display");
         }
+        [HttpPost]
+        public IActionResult DeleteCart(string cartId)
+        {
+            var cartItem = _context.CartsItems.FirstOrDefault(c => c.CartId == cartId);
+            if (cartItem != null)
+            {
+                _context.CartsItems.Remove(cartItem);
+                _context.SaveChanges();
+            }
+
+            // Redirect back to Display action
+            return RedirectToAction("Display", "Dashboard");
+        }
+
 
         public IActionResult UserCart()
         {
@@ -179,23 +193,6 @@ namespace WebApplication3.Controllers
             {
                 return RedirectToAction("Login", "Account");
             }
-
-            var cartItems = (from cart in _context.CartsItems
-                             join product in _context.ProductMasterData
-                             on cart.ProductId equals product.ProductId.ToString()
-                             where cart.UserId == userId
-                             select new
-                             {
-                                 cart.CartId,
-                                 cart.ProductId,
-                                 product.ProductName,
-                                 product.Price,
-                                 product.picture
-                             }).ToList();
-
-            
-
-            ViewBag.CartItems = cartItems;
 
             return View();
         }
