@@ -196,6 +196,35 @@ namespace WebApplication3.Controllers
 
             return View();
         }
+      
+        [HttpPost]
+        public async Task<IActionResult> billinginfo(BillingInfo bill)
+        {
+            // Check if the user is logged in
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userId))
+            {
+                return RedirectToAction("Login", "Account");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                // Set unique ID and user ID
+                bill.infoid = Guid.NewGuid().ToString();
+                bill.UserId = userId;  // assuming you have a UserId property in your model
+
+                // Save to database
+                _context.BillingInfo.Add(bill);
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "Billing Information Saved Successfully!";
+                return RedirectToAction("UserCart");
+            }
+
+            // If model validation fails
+            return View(UserCart);
+        }
+
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;

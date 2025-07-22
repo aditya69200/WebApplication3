@@ -15,6 +15,8 @@ namespace WebApplication3.Controllers // Preferably move this to a separate fold
 
        public DbSet<cartsitems> CartsItems { get; set; }
 
+        public DbSet<BillingInfo> BillingInfo { get; set; }
+
 
 
       
