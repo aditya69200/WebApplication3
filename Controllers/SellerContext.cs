@@ -13,13 +13,11 @@ namespace WebApplication3.Controllers // Preferably move this to a separate fold
         }
         public DbSet<productmasterdata> ProductMasterData { get; set; }
 
-       public DbSet<cartsitems> CartsItems { get; set; }
+        public DbSet<cartsitems> CartsItems { get; set; }
 
         public DbSet<BillingInfo> BillingInfo { get; set; }
 
-
-
-      
+        public DbSet<OrderDetail> OrderDetails { get; set; }
 
     }
 }

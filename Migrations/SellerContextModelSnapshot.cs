@@ -124,6 +124,50 @@ namespace WebApplication3.Migrations
                     b.ToTable("BillingInfo");
                 });
 
+            modelBuilder.Entity("WebApplication3.Models.UserModel.OrderDetail", b =>
+                {
+                    b.Property<string>("OrderId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("PaymentStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("OrderId");
+
+                    b.ToTable("OrderDetails");
+                });
+
+            modelBuilder.Entity("WebApplication3.Models.UserModel.ProductItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OrderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProductId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("ProductItem");
+                });
+
             modelBuilder.Entity("WebApplication3.Models.UserModel.cartsitems", b =>
                 {
                     b.Property<string>("CartId")
@@ -140,6 +184,22 @@ namespace WebApplication3.Migrations
                     b.HasKey("CartId");
 
                     b.ToTable("CartsItems");
+                });
+
+            modelBuilder.Entity("WebApplication3.Models.UserModel.ProductItem", b =>
+                {
+                    b.HasOne("WebApplication3.Models.UserModel.OrderDetail", "Order")
+                        .WithMany("Products")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
+            modelBuilder.Entity("WebApplication3.Models.UserModel.OrderDetail", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }
