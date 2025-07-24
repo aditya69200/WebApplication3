@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Dynamic.Core;
 using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Models.UserModel;
@@ -196,34 +197,76 @@ namespace WebApplication3.Controllers
 
             return View();
         }
-      
+
         [HttpPost]
         public async Task<IActionResult> billinginfo(BillingInfo bill)
         {
-            // Check if the user is logged in
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
             if (string.IsNullOrEmpty(userId))
-            {
                 return RedirectToAction("Login", "Account");
-            }
 
-            if (!ModelState.IsValid)
+            // Step 1: Save Billing Info
+            bill.infoid = Guid.NewGuid().ToString();
+            bill.UserId = userId;
+            _context.BillingInfo.Add(bill);
+
+            // Step 2: Fetch Cart Items
+            var cartItems = await _context.CartsItems
+                .Where(c => c.UserId == userId)
+                .ToListAsync();
+
+            if (!cartItems.Any())
             {
-                // Set unique ID and user ID
-                bill.infoid = Guid.NewGuid().ToString();
-                bill.UserId = userId;  // assuming you have a UserId property in your model
-
-                // Save to database
-                _context.BillingInfo.Add(bill);
-                await _context.SaveChangesAsync();
-
-                TempData["Success"] = "Billing Information Saved Successfully!";
+                TempData["Error"] = "Cart is empty. Cannot place order.";
                 return RedirectToAction("UserCart");
             }
 
-            // If model validation fails
-            return View(UserCart);
+            // Step 3: Group products and create ProductItem list
+            var orderId = Guid.NewGuid().ToString();
+
+            var productItems = cartItems
+                .GroupBy(c => c.ProductId)
+                .Select(g => new ProductItem
+                {
+                    ProductId = g.Key,
+                    Count = g.Count(),         // Number of times the same product appears
+                    OrderId = orderId,
+                    Order = new OrderDetail
+                    {
+                        OrderId = orderId,
+                        UserId = userId,
+                        PaymentStatus = "Pending" // Initial status before payment
+                    }
+                })
+                .ToList();
+
+            // Step 4: Create order
+            var order = new OrderDetail
+            {
+                OrderId = orderId,
+                UserId = userId,
+                PaymentStatus = "Done",
+                Products = productItems
+            };
+
+            // Step 5: Save order and product items
+            _context.OrderDetails.Add(order);
+            _context.ProductItems.AddRange(productItems);
+
+            // Step 6: Clear user's cart
+            _context.CartsItems.RemoveRange(cartItems);
+
+            // Step 7: Commit to database
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Billing & Order Saved Successfully!";
+            return RedirectToAction("Display");
         }
+
+
+
+
 
         public override void OnActionExecuting(ActionExecutingContext context)
         {

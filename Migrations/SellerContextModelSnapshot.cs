@@ -165,7 +165,7 @@ namespace WebApplication3.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("ProductItem");
+                    b.ToTable("ProductItems");
                 });
 
             modelBuilder.Entity("WebApplication3.Models.UserModel.cartsitems", b =>

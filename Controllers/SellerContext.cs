@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 using WebApplication3.Models.SellerModels;
 using WebApplication3.Models.UserModel;
 
@@ -18,6 +19,7 @@ namespace WebApplication3.Controllers // Preferably move this to a separate fold
         public DbSet<BillingInfo> BillingInfo { get; set; }
 
         public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<ProductItem> ProductItems { get; set; }
 
     }
 }
