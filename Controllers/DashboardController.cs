@@ -51,7 +51,7 @@ namespace WebApplication3.Controllers
 
             return View();
         }
-        [HttpGet]
+        [HttpPost]
         public IActionResult productmania()
         {
             var draw = Request.Query["draw"].FirstOrDefault();
@@ -274,8 +274,9 @@ namespace WebApplication3.Controllers
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
             var result = _context.Set<profiledetail>()
-       .FromSqlRaw(@"
+      .FromSqlRaw(@"
         SELECT 
+            od.OrderId,
             pi.ProductId,
             pi.Count,
             pm.ProductName,
@@ -288,7 +289,7 @@ namespace WebApplication3.Controllers
             ProductMasterData pm ON pi.ProductId = pm.ProductId
         WHERE 
             od.UserId = {0}", userId)
-       .ToList();
+      .ToList();
 
 
 

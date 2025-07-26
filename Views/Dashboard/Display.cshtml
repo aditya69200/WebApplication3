@@ -1,133 +1,181 @@
-﻿<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+﻿@{
+    ViewBag.Title = "Product Mania";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 
 <style>
-    .card {
-        transition: transform 0.3s, box-shadow 0.3s;
-        border-radius: 15px;
-        overflow: hidden;
-        background: #ffffff;
+    .main-content {
+        background-color: #f3f6f9;
+        padding: 30px;
+        min-height: 100vh;
     }
 
-        .card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    .product-card {
+        border: 1px solid #e2e5ec;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        background-color: #ffffff;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+        .product-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
         }
 
-    .card-img-top {
-        width: 100%;
-        height: 250px;
+    .product-img {
+        height: 220px;
         object-fit: cover;
+        width: 100%;
+    }
+
+    .product-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #343a40;
+        margin-bottom: 6px;
+    }
+
+    .product-price {
+        color: #0ab39c;
+        font-size: 1rem;
+        font-weight: 500;
     }
 
     .search-box {
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
         overflow: hidden;
     }
 
-    .main-content {
-        background: #f9f9f9;
-        min-height: 100vh;
-        padding: 20px 0;
+    .pagination .page-item.active .page-link {
+        background-color: #0ab39c;
+        border-color: #0ab39c;
+        color: #fff;
     }
 
-    h2 {
-        font-weight: 700;
-        color: #333;
+    .pagination .page-link {
+        color: #0ab39c;
     }
 </style>
 
 <div class="main-content">
-    <div class="container my-4">
-        <h2 class="mb-4 text-center">Our Product Collection</h2>
+    <div class="container-fluid">
+        <h2 class="text-center fw-semibold mb-4">Product Catalog</h2>
 
         <!-- Search -->
         <div class="row justify-content-center mb-4">
             <div class="col-md-6">
                 <div class="input-group search-box">
-                    <input type="text" id="customSearch" class="form-control" placeholder="Search products...">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search products...">
                     <button id="searchBtn" class="btn btn-primary">Search</button>
                 </div>
             </div>
         </div>
 
-        <!-- Product Cards -->
+        <!-- Cards -->
         <div id="cardContainer" class="row g-4"></div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center mt-4">
+            <nav>
+                <ul class="pagination" id="paginationContainer"></ul>
+            </nav>
+        </div>
     </div>
 </div>
 
 <script>
-    var allProducts = [];
+    let currentPage = 1;
+    const pageSize = 20;
+    let totalPages = 1;
+    let searchTerm = '';
 
-    function renderCards(products) {
-        $('#cardContainer').empty();
-        if (products.length === 0) {
-            $('#cardContainer').html('<p class="text-center">No products found.</p>');
-            return;
-        }
-
-        $.each(products, function (index, item) {
-            var imgSrc = item.picture && item.picture.length > 50
-                ? 'data:image/png;base64,' + item.picture
-                : 'https://via.placeholder.com/300x250.png?text=No+Image';
-
-            var cardHtml = `
-                    <div class="col-md-3">
-                        <div class="card h-100 shadow-sm product-card" data-id="${item.productId}">
-                            <img src="${imgSrc}" class="card-img-top" alt="Product Image">
-                            <div class="card-body d-flex flex-column">
-                                <h5 class="card-title">${item.productName}</h5>
-                                <p class="fw-bold text-primary">₹ ${parseFloat(item.price).toFixed(2)}</p>
-                                <button class="btn btn-success w-100 mt-auto add-to-cart-btn">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>`;
-            $('#cardContainer').append(cardHtml);
-        });
-
-        $('.product-card').off('click').on('click', function (e) {
-            if (!$(e.target).hasClass('add-to-cart-btn')) {
-                var id = $(this).data('id');
-                window.location.href = '/Dashboard/ProductInfodata?productId=' + id;
+    function fetchProducts(page = 1) {
+        $.ajax({
+            url: `/Dashboard/ProductMania`,
+            method: 'POST',
+            data: { page, pageSize, search: searchTerm },
+            success: function (res) {
+                renderCards(res.data);
+                setupPagination(res.totalCount);
             }
-        });
-
-        $('.add-to-cart-btn').off('click').on('click', function (e) {
-            e.stopPropagation();
-            var id = $(this).closest('.product-card').data('id');
-            alert('Added Product ID ' + id + ' to cart!');
-            window.location.href = '/Dashboard/AddDataShopingCart?productId=' + id;
         });
     }
 
+    function renderCards(products) {
+        $('#cardContainer').empty();
 
-    
+        if (products.length === 0) {
+            $('#cardContainer').html('<div class="text-center text-muted">No products found.</div>');
+            return;
+        }
 
-    $(document).ready(function () {
-        // Initial load
-        $.ajax({
-            url: '/Dashboard/productmania',
-            type: 'GET',
-            success: function (data) {
-                allProducts = data.data || data; // handle both {data:[]} or [] response
-                renderCards(allProducts);
+        products.forEach(p => {
+            const img = p.picture?.length > 50 ? `data:image/png;base64,${p.picture}` : 'https://via.placeholder.com/300x220?text=No+Image';
+            const html = `
+                <div class="col-md-3 col-sm-6">
+                    <div class="product-card shadow-sm" data-id="${p.productId}">
+                        <img src="${img}" class="product-img" alt="${p.productName}" />
+                        <div class="p-3 d-flex flex-column">
+                            <h6 class="product-title">${p.productName}</h6>
+                            <span class="product-price mb-2">₹ ${parseFloat(p.price).toFixed(2)}</span>
+                            <button class="btn btn-soft-success mt-auto w-100 add-to-cart">
+                                <i class="ri-shopping-cart-line me-1"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            $('#cardContainer').append(html);
+        });
+
+        $('.product-card').off('click').on('click', function (e) {
+            if (!$(e.target).hasClass('add-to-cart')) {
+                const productId = $(this).data('id');
+                window.location.href = `/Dashboard/ProductInfoData?productId=${productId}`;
             }
         });
-        $('#searchBtn').click(function () {
-            var searchText = $('#customSearch').val().trim().toLowerCase();
 
-            if (searchText === "") {
-                // Reload all products
-                renderCards(allProducts);
-            } else {
-                // Filter products
-                var filtered = allProducts.filter(function (item) {
-                    return item.productName.toLowerCase().includes(searchText) ||
-                        item.description.toLowerCase().includes(searchText) ||
-                        item.category.toLowerCase().includes(searchText);
-                });
-                renderCards(filtered);
+        $('.add-to-cart').off('click').on('click', function (e) {
+            e.stopPropagation();
+            const productId = $(this).closest('.product-card').data('id');
+            window.location.href = `/Dashboard/AddDataShopingCart?productId=${productId}`;
+        });
+    }
+
+    function setupPagination(totalCount) {
+        totalPages = Math.ceil(totalCount / pageSize);
+        const container = $('#paginationContainer');
+        container.empty();
+
+        for (let i = 1; i <= totalPages; i++) {
+            const active = i === currentPage ? 'active' : '';
+            container.append(`<li class="page-item ${active}"><a class="page-link" href="#">${i}</a></li>`);
+        }
+
+        $('.page-link').click(function (e) {
+            e.preventDefault();
+            currentPage = parseInt($(this).text());
+            fetchProducts(currentPage);
+        });
+    }
+
+    $(document).ready(() => {
+        fetchProducts();
+
+        $('#searchBtn').click(() => {
+            searchTerm = $('#searchInput').val().trim();
+            currentPage = 1;
+            fetchProducts(currentPage);
+        });
+
+        $('#searchInput').keypress(function (e) {
+            if (e.which === 13) {
+                $('#searchBtn').click();
             }
         });
     });
