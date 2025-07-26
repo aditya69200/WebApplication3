@@ -1,4 +1,5 @@
 ﻿@model WebApplication3.Models.UserModel.BillingInfo;
+<body>
 <div class="main-content overflow-hidden">
 
     <div class="page-content">
@@ -37,14 +38,14 @@
                                             </button>
                                         </li>
                                      
-                                        <li class="nav-item" role="presentation">
+                                       @*  <li class="nav-item" role="presentation">
                                             <button class="nav-link fs-15 p-3" id="pills-finish-tab" data-bs-toggle="pill" data-bs-target="#pills-finish" type="button" role="tab" aria-controls="pills-finish" aria-selected="false"><i class="ri-checkbox-circle-line fs-16 p-2 bg-primary-subtle text-primary rounded-circle align-middle me-2"></i>Finish</button>
-                                        </li>
+                                        </li> *@
                                     </ul>
                                 </div>
 
                                 <div class="tab-content">
-                                    <form asp-controller="Dashboard" asp-action="BillingInfo" method="post">
+                                    <form id="shipping-form" asp-controller="Dashboard" asp-action="BillingInfo" method="post">
                                         @Html.AntiForgeryToken()
                                         <div class="tab-pane fade show active" id="pills-bill-info" role="tabpanel" aria-labelledby="pills-bill-info-tab">
                                             <div>
@@ -141,11 +142,10 @@
                                                 </div>
                                             </div>
 
-                                            <div class="d-flex align-items-start gap-3 mt-3">
-                                                <button type="submit" class="btn btn-primary btn-label right ms-auto">
-                                                    <i class="ri-truck-line label-icon align-middle fs-16 ms-2"></i>Proceed to Shipping
-                                                </button>
-                                            </div>
+                                        <button type="button" id="proceed-shipping" class="btn btn-primary btn-label right ms-auto">
+                                            <i class="ri-truck-line label-icon align-middle fs-16 ms-2"></i>Proceed to Shipping
+                                        </button>
+
                                         </div>
                                     </form>
 
@@ -156,7 +156,7 @@
                                   
                                     <!-- end tab pane -->
 
-                                    <div class="tab-pane fade " id="pills-finish" role="tabpanel" aria-labelledby="pills-finish-tab" >
+                                   @*  <div class="tab-pane fade " id="pills-finish" role="tabpanel" aria-labelledby="pills-finish-tab" >
                                         <div class="text-center py-5">
 
                                             <div class="mb-4">
@@ -171,10 +171,12 @@
 
                                             <h3>Order ID: <a href="apps-ecommerce-order-details.html" class="text-decoration-underline">VZ2451</a></h3>
                                         </div>
-                                    </div>
+                                    </div> *@
                                     <!-- end tab pane -->
                                 </div>
-                                <!-- end tab content -->
+
+
+                           
                            
                         </div>
                         <!-- end card body -->
@@ -290,3 +292,29 @@
 
 
 </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById('shipping-form'); // safer
+            const button = document.getElementById("proceed-shipping");
+
+            button.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                Swal.fire({
+                    title: "Good job!",
+                    text: "Successfully data inserted",
+                    icon: "success",c
+                    confirmButtonText: "Continue"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (form) form.submit(); // ✅ only submit if form is not null
+                        else console.error("Form not found in DOM!");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>

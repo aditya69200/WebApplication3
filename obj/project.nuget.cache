@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "E0bbVA+PIl6EDWXbuohI0xKimdgP00gl0++h45Rhrt2UOX44j90sNbCp0isl+tgvEzEpGAajiClJkGSHOiSW5A==",
+  "dgSpecHash": "dVdWMatUg50=",
   "success": true,
   "projectFilePath": "D:\\abc\\WebApplication3\\WebApplication3.csproj",
   "expectedPackageFiles": [
@@ -177,8 +177,10 @@
     {
       "code": "NU1701",
       "level": "Warning",
-      "warningLevel": 1,
       "message": "Package 'Microsoft.AspNet.Identity.Core 2.2.4' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
+      "projectPath": "D:\\abc\\WebApplication3\\WebApplication3.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\abc\\WebApplication3\\WebApplication3.csproj",
       "libraryId": "Microsoft.AspNet.Identity.Core",
       "targetGraphs": [
         "net8.0"

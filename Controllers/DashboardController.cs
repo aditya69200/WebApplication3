@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.EntityFrameworkCore;
+using System.Linq;
 using System.Linq.Dynamic.Core;
 using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Models.UserModel;
@@ -15,11 +16,14 @@ namespace WebApplication3.Controllers
     {
         private readonly SellerContext _context;
         private readonly DatabaseContext _dbContext;
-        public DashboardController(SellerContext context, DatabaseContext dbcontext)
+        private readonly IConfiguration _configuration;
+        public DashboardController(SellerContext context, DatabaseContext dbcontext, IConfiguration configuration)
         {
             this._context = context;
             this._dbContext = dbcontext;
+            this._configuration= configuration;
         }
+     
         public IActionResult Display()
         {
             var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
@@ -259,12 +263,39 @@ namespace WebApplication3.Controllers
 
             // Step 7: Commit to database
             await _context.SaveChangesAsync();
-
+            ViewBag.OrderId = orderId;
             TempData["Success"] = "Billing & Order Saved Successfully!";
-            return RedirectToAction("Display");
+            return RedirectToAction("UserCart");
         }
 
+        public IActionResult profile()
+        {
+            // Get the user ID (assuming you already have it)
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
+            var result = _context.Set<profiledetail>()
+       .FromSqlRaw(@"
+        SELECT 
+            pi.ProductId,
+            pi.Count,
+            pm.ProductName,
+            pm.Picture
+        FROM 
+            dbo.OrderDetails od
+        JOIN 
+            ProductItems pi ON od.OrderId = pi.OrderId
+        JOIN 
+            ProductMasterData pm ON pi.ProductId = pm.ProductId
+        WHERE 
+            od.UserId = {0}", userId)
+       .ToList();
+
+
+
+            return View(result);
+
+
+        }
 
 
 
