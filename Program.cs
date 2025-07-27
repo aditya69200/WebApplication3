@@ -21,6 +21,8 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<DatabaseContext>().AddDefaultTokenProviders();
 builder.Services.ConfigureApplicationCookie(op => op.LoginPath = "/UserAuthentication/Login");
 builder.Services.AddScoped<IUserAuthenticationService,UserAuthenticationService>();
+builder.Services.AddScoped<SqlHelper>();
+builder.Services.AddScoped<SqlHelperSeller>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

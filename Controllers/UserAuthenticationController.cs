@@ -36,6 +36,10 @@ namespace WebApplication3.Controllers
             {
                 return RedirectToAction("ProductAddForm", "Seller");
             }
+            else if (result.StatusCode == 1 && User.IsInRole("admin"))
+            {
+                return RedirectToAction("Admin", "Admin");
+            }
             else
             {
                 TempData["msg"] = result.Message;
@@ -57,7 +61,7 @@ namespace WebApplication3.Controllers
                 email = "Aditya692002@gmail.com",
                 password = "Sarthak@123"
             };
-            model.role = "Admin";
+            model.role = "admin";
             var result = await _userAuthenticationService.RegistraionAsync(model);
             return Ok(result);
         }
