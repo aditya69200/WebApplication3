@@ -16,12 +16,15 @@ namespace WebApplication3.Controllers
     {
         private readonly SellerContext _context;
         private readonly DatabaseContext _dbContext;
-        private readonly IConfiguration _configuration;
-        public DashboardController(SellerContext context, DatabaseContext dbcontext, IConfiguration configuration)
+        private readonly SqlHelper _sqlhelper;
+        private readonly SqlHelperSeller _sqlhelperseller;
+        public DashboardController(SellerContext context, DatabaseContext dbcontext,SqlHelper sqlhelper,SqlHelperSeller sqlhelperseller)
         {
             this._context = context;
             this._dbContext = dbcontext;
-            this._configuration= configuration;
+          
+            this._sqlhelper= sqlhelper;
+            this._sqlhelperseller= sqlhelperseller;
         }
      
         public IActionResult Display()
