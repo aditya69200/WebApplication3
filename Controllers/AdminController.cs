@@ -1,9 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using WebApplication3.Models.Domain.Dto;
-using System.Linq.Dynamic.Core;
-using WebApplication3.Repositories.Implementation;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Dynamic.Core;
+using WebApplication3.Models.Domain.Dto;
+using WebApplication3.Repositories.Implementation;
 
 
 
@@ -20,7 +21,7 @@ namespace WebApplication3.Controllers
             this._userManager = userManager;
            
         }
-        public IActionResult Admin()
+        public IActionResult UserManage()
         {
             return View();
         }
@@ -81,6 +82,53 @@ namespace WebApplication3.Controllers
             });
         }
 
+        [HttpPost]
+        public IActionResult DeleteUser(string id)
+        {
+            var user = _databaseContext.Users.FirstOrDefault(u => u.Id == id);
+            if (user == null)
+            {
+                return NotFound(new { message = "User not found" });
+            }
+
+            _databaseContext.Users.Remove(user);
+            _databaseContext.SaveChanges();
+
+            return Ok(new { message = "User deleted successfully" });
+        }
+        [HttpGet]
+        public IActionResult GetUserById(string id)
+        {
+            var user = _databaseContext.Users
+                .Where(u => u.Id == id)
+                .Select(u => new {
+                    u.Id,
+                    u.UserName,
+                    u.Email,
+                    u.name
+                })
+                .FirstOrDefault();
+
+            if (user == null)
+                return NotFound();
+
+            return Json(user);
+        }
+
+        [HttpPost]
+        public IActionResult EditUser([FromBody]UserModel model)
+        {
+            var user = _databaseContext.Users.FirstOrDefault(u => u.Id == model.Id);
+            if (user == null)
+                return NotFound(new { message = "User not found" });
+
+            user.UserName = model.Name;
+            user.Email = model.Email;
+            user.name = model.UserName;
+            _databaseContext.SaveChanges();
+
+            return Ok(new { message = "User updated successfully" });
+        }
 
     }
 }
