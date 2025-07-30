@@ -239,12 +239,14 @@ namespace WebApplication3.Controllers
                     ProductId = g.Key,
                     Count = g.Count(),         // Number of times the same product appears
                     OrderId = orderId,
+                    shippingstatus="delivered",
                     Order = new OrderDetail
                     {
                         OrderId = orderId,
                         UserId = userId,
                         PaymentStatus = "Pending" // Initial status before payment
                     }
+                   
                 })
                 .ToList();
 
@@ -256,7 +258,7 @@ namespace WebApplication3.Controllers
                 PaymentStatus = "Done",
                 Products = productItems
             };
-
+           
             // Step 5: Save order and product items
             _context.OrderDetails.Add(order);
             _context.ProductItems.AddRange(productItems);
@@ -282,6 +284,7 @@ namespace WebApplication3.Controllers
             od.OrderId,
             pi.ProductId,
             pi.Count,
+            pi.shippingstatus,
             pm.ProductName,
             pm.Picture
         FROM 

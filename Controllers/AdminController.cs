@@ -138,7 +138,7 @@ namespace WebApplication3.Controllers
         }
         public IActionResult OrderManagement()
         {
-            string query = $@"
+            string query = @"
         SELECT 
             p.UserId,
             c.OrderId,
@@ -148,13 +148,21 @@ namespace WebApplication3.Controllers
         JOIN 
             ProductItems AS c ON p.ProductId = c.ProductId";
 
-            // Run query using your existing method
             DataTable dt = _sellerquery.RunQuery(query);
-            IQueryable<DataTable>tmt;
 
             return View(dt);
+        }
+        [HttpPost]
+        public IActionResult UpdateShippingStatus(string orderId, string status)
+        {
+            string updateQuery = $@"
+        UPDATE ProductItems 
+        SET ShippingStatus = '{status}' 
+        WHERE OrderId = '{orderId}'";
 
+            _sellerquery.RunQuery(updateQuery); // reuse same RunQuery for simplicity
 
+            return Json(new { success = true });
         }
 
     }

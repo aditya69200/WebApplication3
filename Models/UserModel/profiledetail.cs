@@ -7,5 +7,6 @@
             public int Count { get; set; }
             public string ProductName { get; set; }
             public string Picture { get; set; }  
+            public string shippingstatus { get; set; }
     }
 }
