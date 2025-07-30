@@ -232,7 +232,7 @@
                                     <div class="d-flex justify-content-between align-items-center pb-3">
                                         <h5 class="m-0 text-muted">Total:</h5>
                                         <div class="px-2">
-                                            <h5 class="m-0" id="cart-item-total">$1258.58</h5>
+                                            <h5 class="m-0" id="cart-item-total">Rs 1258.58</h5>
                                         </div>
                                     </div>
 
@@ -546,7 +546,7 @@
                                 <h6 class="dropdown-header">Welcome @User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value</h6>
                                 @if(User.IsInRole("user"))
                                 {
-                                    <a class="dropdown-item" href="profile"><i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Profile</span></a>
+                                    <a class="dropdown-item" asp-controller="Dashboard" asp-action="Profile"><i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Profile</span></a>
                                 }
                                 
                                 <a class="dropdown-item"@*  href="apps-chat.html" *@><i class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Messages</span></a>
@@ -627,28 +627,43 @@
                             </a>
                             <div class="collapse menu-dropdown" id="sidebarDashboards">
                                 <ul class="nav nav-sm flex-column">
-                                    <li class="nav-item">
-                                        <a href="dashboard-analytics.html" class="nav-link" data-key="t-analytics"> Analytics </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="dashboard-crm.html" class="nav-link" data-key="t-crm"> CRM </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="index.html" class="nav-link" data-key="t-ecommerce"> Ecommerce </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="dashboard-crypto.html" class="nav-link" data-key="t-crypto"> Crypto </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="dashboard-projects.html" class="nav-link" data-key="t-projects"> Projects </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="dashboard-nft.html" class="nav-link" data-key="t-nft"> NFT</a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="dashboard-job.html" class="nav-link" data-key="t-job">Job</a>
-                                    </li>
+
+                                    @* ---------- User Role ---------- *@
+                                    @if (User.IsInRole("user"))
+                                    {
+                                        <li class="nav-item">
+                                            <a asp-controller="Dashboard" asp-action="Profile" class="nav-link" data-key="t-profile"> Profile </a>
+                                        </li>
+                                        
+                                    }
+
+                                    @* ---------- Seller Role ---------- *@
+                                    @if (User.IsInRole("seller"))
+                                    {
+                                        <li class="nav-item">
+                                            <a asp-controller="Seller" asp-action="ProductList" class="nav-link" data-key="t-products"> Product List </a>
+                                        </li>
+                                        
+                                    }
+
+                                    @* ---------- Admin Role ---------- *@
+                                    @if (User.IsInRole("admin"))
+                                    {
+                                        <li class="nav-item">
+                                            <a asp-controller="Admin" asp-action="Admin" class="nav-link" data-key="t-dashboard"> Admin Dashboard </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a asp-controller="Admin" asp-action="UserManage" class="nav-link" data-key="t-users"> Manage Users </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a asp-controller="Admin" asp-action="OrderManagement" class="nav-link" data-key="t-orders"> Order Management </a>
+                                        </li>
+                                    }
+
+                                    @* ---------- Common Links for All Users ---------- *@
+                                    
                                 </ul>
+
                             </div>
                         </li> <!-- end Dashboard Menu -->
                         

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Models.SellerModels;
 using System.Linq.Dynamic.Core;
+using System.Data;
 
 
 namespace WebApplication3.Controllers
@@ -14,10 +15,12 @@ namespace WebApplication3.Controllers
     {
         private readonly SellerContext _context;
         private readonly UserManager<ApplicationUser> userManager;
-        public SellerController(SellerContext pdata, UserManager<ApplicationUser> userManager)
+        private readonly SqlHelperSeller _sellerquery;
+        public SellerController(SellerContext pdata, UserManager<ApplicationUser> userManager, SqlHelperSeller sellerquery)
         {
             _context = pdata;
             this.userManager = userManager;
+            _sellerquery = sellerquery;
         }
         public IActionResult getseller()
         {
@@ -131,8 +134,7 @@ namespace WebApplication3.Controllers
                 })
             });
         }
-
-
+       
 
 
     }

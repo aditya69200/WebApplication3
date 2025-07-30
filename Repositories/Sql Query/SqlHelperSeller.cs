@@ -25,6 +25,7 @@ public class SqlHelperSeller
             {
                 adapter.Fill(dt);
             }
+            conn.Close();
         }
 
         return dt;

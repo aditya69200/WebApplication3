@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 using System.Linq.Dynamic.Core;
 using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Repositories.Implementation;
@@ -16,10 +17,16 @@ namespace WebApplication3.Controllers
         private readonly DatabaseContext _databaseContext;
         
         private readonly UserManager<ApplicationUser> _userManager;
-        public AdminController(DatabaseContext databaseContext,UserManager<ApplicationUser> userManager) { 
+        private readonly SqlHelperSeller _sellerquery;
+        public AdminController(DatabaseContext databaseContext,UserManager<ApplicationUser> userManager,SqlHelperSeller seller) { 
            this._databaseContext = databaseContext;
             this._userManager = userManager;
+            this._sellerquery = seller;
            
+        }
+        public IActionResult Admin()
+        {
+            return View();
         }
         public IActionResult UserManage()
         {
@@ -128,6 +135,26 @@ namespace WebApplication3.Controllers
             _databaseContext.SaveChanges();
 
             return Ok(new { message = "User updated successfully" });
+        }
+        public IActionResult OrderManagement()
+        {
+            string query = $@"
+        SELECT 
+            p.UserId,
+            c.OrderId,
+            c.ShippingStatus
+        FROM 
+            ProductMasterData AS p
+        JOIN 
+            ProductItems AS c ON p.ProductId = c.ProductId";
+
+            // Run query using your existing method
+            DataTable dt = _sellerquery.RunQuery(query);
+            IQueryable<DataTable>tmt;
+
+            return View(dt);
+
+
         }
 
     }

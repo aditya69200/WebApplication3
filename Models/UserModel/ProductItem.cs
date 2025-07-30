@@ -14,6 +14,9 @@ namespace WebApplication3.Models.UserModel
 
         [ForeignKey("OrderId")]
         public string OrderId { get; set; }  // Foreign key
+        [AllowNull]
+        public string shippingstatus { get; set; }
         public OrderDetail Order { get; set; }
+
     }
 }
