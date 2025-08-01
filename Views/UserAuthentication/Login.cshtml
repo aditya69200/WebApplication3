@@ -129,6 +129,22 @@
            
             <!-- end Footer -->
         </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Show popup if there's a message from controller
+        @if (TempData["msg"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Login Failed',
+                        text: '@TempData["msg"]',
+                        confirmButtonColor: '#3085d6'
+                    });
+                </text>
+        }
+    </script>
         <!-- end auth-page-wrapper -->
         <!-- JAVASCRIPT -->
         <script src="~/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>

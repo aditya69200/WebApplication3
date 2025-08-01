@@ -79,6 +79,7 @@ namespace WebApplication3.Controllers
             }
             var result = await _userAuthenticationService.RegistraionAsync(model);
             TempData["msg"]=result.Message;
+            TempData["status"] = result.StatusCode == 1 ? "success" : "error";
             return RedirectToAction(nameof(Registration));
 
         }
@@ -96,6 +97,7 @@ namespace WebApplication3.Controllers
             }
             var result = await _userAuthenticationService.RegistraionAsync(model);
             TempData["msg"] = result.Message;
+            TempData["status"] = result.StatusCode == 1 ? "success" : "error";
             return RedirectToAction(nameof(Registration));
         }
 

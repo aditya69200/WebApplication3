@@ -136,34 +136,7 @@ namespace WebApplication3.Controllers
 
             return Ok(new { message = "User updated successfully" });
         }
-        public IActionResult OrderManagement()
-        {
-            string query = @"
-        SELECT 
-            p.UserId,
-            c.OrderId,
-            c.ShippingStatus
-        FROM 
-            ProductMasterData AS p
-        JOIN 
-            ProductItems AS c ON p.ProductId = c.ProductId";
-
-            DataTable dt = _sellerquery.RunQuery(query);
-
-            return View(dt);
-        }
-        [HttpPost]
-        public IActionResult UpdateShippingStatus(string orderId, string status)
-        {
-            string updateQuery = $@"
-        UPDATE ProductItems 
-        SET ShippingStatus = '{status}' 
-        WHERE OrderId = '{orderId}'";
-
-            _sellerquery.RunQuery(updateQuery); // reuse same RunQuery for simplicity
-
-            return Json(new { success = true });
-        }
+         
 
     }
 }
