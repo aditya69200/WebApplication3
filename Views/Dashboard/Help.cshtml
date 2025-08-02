@@ -1,0 +1,56 @@
+﻿@model WebApplication3.Models.SellerModels.Help
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Help / Support";
+
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <h4>Give us full information regarding issue our support team will connect with you.</h4>
+            <form method="post" asp-action="Help">
+                <div class="form-group">
+                    <label asp-for="Message"></label>
+                    <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+
+                <input type="hidden" asp-for="UserId" />
+
+                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert & Validation Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+    @if (TempData["Success"] != null)
+    {
+            <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success',
+                    text: '@TempData["Success"]'
+                });
+            </text>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+            <text>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '@TempData["Error"]'
+                });
+            </text>
+    }
+</script>

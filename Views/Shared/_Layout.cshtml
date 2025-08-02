@@ -273,13 +273,19 @@
                                 @if(User.IsInRole("user"))
                                 {
                                     <a class="dropdown-item" asp-controller="Dashboard" asp-action="Profile"><i class="mdi mdi-account-circle text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Profile</span></a>
+                                    <a class="dropdown-item"  asp-controller="Dashboard" asp-action="Help"><i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Help</span></a>
+                                    <a class="dropdown-item" @*  href="pages-profile.html" *@><i class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Balance : <b>$5971.67</b></span></a>
                                 }
                                 
                                 <a class="dropdown-item"@*  href="apps-chat.html" *@><i class="mdi mdi-message-text-outline text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Messages</span></a>
                                
-                                <a class="dropdown-item"@*  href="pages-faqs.html" *@><i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Help</span></a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item"@*  href="pages-profile.html" *@><i class="mdi mdi-wallet text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Balance : <b>$5971.67</b></span></a>
+                                @if(User.IsInRole("Seller"))
+                                {
+                                    <a class="dropdown-item"  asp-controller="Seller" asp-action="Help"><i class="mdi mdi-lifebuoy text-muted fs-16 align-middle me-1"></i> <span class="align-middle">Help</span></a>
+                                }
+
+
+                             
                                
                                 <a class="dropdown-item" href="/UserAuthentication/Logout"><i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span></a>
                             </div>
@@ -383,6 +389,9 @@
                                         </li>
                                         <li class="nav-item">
                                             <a asp-controller="Admin" asp-action="ProductList" class="nav-link" data-key="t-orders"> Product Management</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a asp-controller="Admin" asp-action="AllHelp" class="nav-link" data-key="t-orders">Help Section</a>
                                         </li>
                                     }
 

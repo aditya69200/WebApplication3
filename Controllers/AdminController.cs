@@ -199,7 +199,7 @@ namespace WebApplication3.Controllers
             });
         }
 
-        [HttpPost]
+       
         [HttpPost]
         public JsonResult DeleteProduct(string id)
         {
@@ -225,7 +225,51 @@ namespace WebApplication3.Controllers
             }
         }
 
+        public IActionResult AllHelp()
+        {
+            return View();
+        }
+        [HttpPost]
+        public JsonResult GetAllHelpServerSide()
+        {
+            var draw = HttpContext.Request.Form["draw"].FirstOrDefault();
+            var start = Request.Form["start"].FirstOrDefault();
+            var length = Request.Form["length"].FirstOrDefault();
+            var sortColumnIndex = Request.Form["order[0][column]"].FirstOrDefault();
+            var sortDirection = Request.Form["order[0][dir]"].FirstOrDefault();
+            var searchValue = Request.Form["search[value]"].FirstOrDefault();
 
+            int pageSize = length != null ? Convert.ToInt32(length) : 0;
+            int skip = start != null ? Convert.ToInt32(start) : 0;
+
+            var helpQuery = _SellerContext.Help.AsQueryable(); // Or your context
+
+            if (!string.IsNullOrEmpty(searchValue))
+            {
+                helpQuery = helpQuery.Where(h =>
+                    h.HelpId.Contains(searchValue) ||
+                    h.Message.Contains(searchValue) ||
+                    h.UserId.Contains(searchValue));
+            }
+
+            var totalRecords = helpQuery.Count();
+
+            // Optional: sort
+            if (sortColumnIndex == "0" && sortDirection == "desc")
+                helpQuery = helpQuery.OrderByDescending(h => h.HelpId);
+            else
+                helpQuery = helpQuery.OrderBy(h => h.HelpId);
+
+            var data = helpQuery.Skip(skip).Take(pageSize).ToList();
+
+            return Json(new
+            {
+                draw = draw,
+                recordsFiltered = totalRecords,
+                recordsTotal = totalRecords,
+                data = data
+            });
+        }
 
 
 

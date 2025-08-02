@@ -6,6 +6,7 @@ using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Models.SellerModels;
 using System.Linq.Dynamic.Core;
 using System.Data;
+using Org.BouncyCastle.Bcpg;
 
 
 namespace WebApplication3.Controllers
@@ -66,75 +67,87 @@ namespace WebApplication3.Controllers
         {
             return View();
         }
-        [HttpGet]
-        public IActionResult ProductListpp()
+        [HttpPost]
+        public JsonResult GetAllProductsServerSide()
         {
-            var draw = Request.Query["draw"].FirstOrDefault();
-            var start = Request.Query["start"].FirstOrDefault();
-            var length = Request.Query["length"].FirstOrDefault();
-            var sortColumnIndex = Request.Query["order[0][column]"];
-            var sortColumn = Request.Query[$"columns[{sortColumnIndex}][data]"];
-            var sortDirection = Request.Query["order[0][dir]"].FirstOrDefault();
-            var searchValue = Request.Query["search[value]"].FirstOrDefault();
+            var draw = Request.Form["draw"].FirstOrDefault();
+            var start = Convert.ToInt32(Request.Form["start"].FirstOrDefault());
+            var length = Convert.ToInt32(Request.Form["length"].FirstOrDefault());
+            var searchValue = Request.Form["search[value]"].FirstOrDefault()?.Trim();
 
-            int pageSize = length != null ? Convert.ToInt32(length) : 10;
-            int skip = start != null ? Convert.ToInt32(start) : 0;
+            // Get current logged-in user ID
+            var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
 
-            string userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            // Base query: only products for this user
+            var query = _context.ProductMasterData
+                                .Where(p => p.UserId == userId)
+                                .AsQueryable();
 
-            var productQuery = _context.ProductMasterData
-                .Where(p => p.UserId == userId);
-
+            // Filter
             if (!string.IsNullOrEmpty(searchValue))
             {
-                productQuery = productQuery.Where(p =>
+                query = query.Where(p =>
                     p.ProductName.Contains(searchValue) ||
-                    p.Description.Contains(searchValue) ||
-                    p.Category.Contains(searchValue) ||
-                    p.Brand.Contains(searchValue)
-                );
+                    p.Description.Contains(searchValue));
             }
 
-            int recordsTotal = productQuery.Count();
+            int totalRecords = _context.ProductMasterData.Count(p => p.UserId == userId);
+            int filteredRecords = query.Count();
 
-            if (!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortDirection))
-            {
-                try
+            // Pagination and ordering
+            var data = query
+                .OrderByDescending(p => p.CreatedAt)
+                .Skip(start)
+                .Take(length)
+                .Select(p => new
                 {
-                    productQuery = productQuery.OrderBy($"{sortColumn} {sortDirection}");
-                }
-                catch
-                {
-                    productQuery = productQuery.OrderBy(p => p.CreatedAt);
-                }
-            }
-            else
-            {
-                productQuery = productQuery.OrderBy(p => p.CreatedAt);
-            }
-
-            var data = productQuery.Skip(skip).Take(pageSize).ToList();
+                    p.ProductId,
+                    p.ProductName,
+                    p.Description,
+                    p.Price,
+                    p.Brand,
+                    p.Category,
+                    p.picture,
+                    p.CreatedAt,
+                    p.UserId,
+                    p.IsActive,
+                    p.QuantityAvailable,
+                    p.UpdatedAt
+                })
+                .ToList();
 
             return Json(new
             {
                 draw = draw,
-                recordsFiltered = recordsTotal,
-                recordsTotal = recordsTotal,
-                data = data.Select(p => new {
-                    p.ProductName,
-                    p.Description,
-                    p.Category,
-                    p.Brand,
-                    Price = p.Price.ToString("F2"),
-                    p.QuantityAvailable,
-                    IsActive = p.IsActive ? "Active" : "Inactive",
-                    p.CreatedAt,
-                    UpdatedAt = p.UpdatedAt?.ToString("dd-MM-yyyy") ?? "-",
-                    Picture = p.picture
-                })
+                recordsTotal = totalRecords,
+                recordsFiltered = filteredRecords,
+                data = data
             });
         }
+
+
+        public IActionResult Help()
+        {
+            return View();
+        }
+        [HttpPost]
        
+        public IActionResult Help(Help model)
+        {
+           string userid= User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var help = new Help
+            {
+                HelpId = Guid.NewGuid().ToString(),
+                Message = model.Message,
+                UserId = userid
+            };
+
+            _context.Help.Add(help);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Your message has been submitted!";
+            return RedirectToAction("Help");
+        }
 
 
     }

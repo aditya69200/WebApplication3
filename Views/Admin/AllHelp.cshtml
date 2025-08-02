@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Help Requests";
+}
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.3.2/css/dataTables.dataTables.min.css" />
+
+<!-- jQuery & DataTables JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.3.2/js/dataTables.min.js"></script>
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <h2 class="mb-4">All Help Requests</h2>
+
+            <table id="helpTable" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Help ID</th>
+                        <th>Message</th>
+                        <th>User ID</th>
+                    </tr>
+                </thead>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#helpTable').DataTable({
+            processing: true,
+            serverSide: true,
+            ajax: {
+                url: '/Admin/GetAllHelpServerSide', // Update if your controller is different
+                type: 'POST'
+            },
+            columns: [
+                { data: 'helpId' },
+                { data: 'message' },
+                { data: 'userId' }
+            ]
+        });
+    });
+</script>

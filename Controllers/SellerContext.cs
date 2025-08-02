@@ -21,6 +21,7 @@ namespace WebApplication3.Controllers // Preferably move this to a separate fold
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<ProductItem> ProductItems { get; set; }
         public DbSet<profiledetail> ProfileDetails { get; set; }
+        public DbSet<Help> Help { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<profiledetail>().HasNoKey();

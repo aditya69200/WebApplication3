@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using WebApplication3.Models.Domain.Dto;
+using WebApplication3.Models.SellerModels;
 using WebApplication3.Models.UserModel;
 
 namespace WebApplication3.Controllers
@@ -270,7 +271,7 @@ namespace WebApplication3.Controllers
             await _context.SaveChangesAsync();
             ViewBag.OrderId = orderId;
             TempData["Success"] = "Billing & Order Saved Successfully!";
-            return RedirectToAction("UserCart");
+            return RedirectToAction("Display");
         }
 
         public IActionResult profile()
@@ -303,7 +304,28 @@ namespace WebApplication3.Controllers
 
 
         }
+        public IActionResult Help()
+        {
+            return View();
+        }
+        [HttpPost]
 
+        public IActionResult Help(Help model)
+        {
+            string userid = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var help = new Help
+            {
+                HelpId = Guid.NewGuid().ToString(),
+                Message = model.Message,
+                UserId = userid
+            };
+
+            _context.Help.Add(help);
+            _context.SaveChanges();
+
+            TempData["Success"] = "Your message has been submitted!";
+            return RedirectToAction("Help");
+        }
 
 
         public override void OnActionExecuting(ActionExecutingContext context)
