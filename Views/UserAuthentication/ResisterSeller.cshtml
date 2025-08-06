@@ -7,7 +7,6 @@
 <html lang="en" data-layout="horizontal" data-topbar="dark" data-sidebar-size="lg" data-sidebar="light" data-sidebar-image="none" data-preloader="disable">
 
 <head>
-
     <meta charset="utf-8" />
     <title>Sign Up | Ecomm || Sellers best choice</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,12 +24,9 @@
     <link href="~/assets/css/app.min.css" rel="stylesheet" type="text/css" />
     <!-- custom Css-->
     <link href="~/assets/css/custom.min.css" rel="stylesheet" type="text/css" />
-
-
 </head>
 
 <body>
-
     <div class="auth-page-wrapper pt-5">
         <!-- auth page bg -->
         <div class="auth-one-bg-position auth-one-bg" id="auth-particles">
@@ -70,8 +66,7 @@
                                     <h5 class="text-primary">Create New Account</h5>
                                 </div>
                                 <div class="p-2 mt-4">
-                                    <form asp-action="ResisterSeller" method="post" novalidate>
-
+                                    <form asp-controller="UserAuthentication" asp-action="ResisterSeller" method="post" novalidate>
                                         <div class="mb-3">
                                             <label asp-for="Username" class="form-label">Username <span class="text-danger">*</span></label>
                                             <input asp-for="Username" type="text" class="form-control" id="username" placeholder="Enter Your Username" required>
@@ -86,13 +81,27 @@
                                                 Please enter FullName
                                             </div>
                                         </div>
+
+
                                         <div class="mb-3">
                                             <label asp-for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                                            <input asp-for="email" type="text" class="form-control" id="email" placeholder="Enter Your Email" required>
+                                            <div class="input-group">
+                                                <input asp-for="email" type="text" class="form-control" id="email" placeholder="Enter Your Email" required>
+                                                <button type="button" class="btn btn-outline-primary" id="sendOtpBtn">Send OTP</button>
+                                            </div>
                                             <div class="invalid-feedback">
                                                 Please enter Email
                                             </div>
                                         </div>
+
+                                        <div class="mb-3">
+                                            <label asp-for="Otp" class="form-label">OTP <span class="text-danger">*</span></label>
+                                            <input asp-for="Otp" type="text" maxlength="6" class="form-control" id="otp" placeholder="Enter OTP" required>
+                                            <div class="invalid-feedback">
+                                                Please enter OTP
+                                            </div>
+                                        </div>
+
                                         <div class="mb-3">
                                             <label asp-for="phone" class="form-label">Mobile No. <span class="text-danger">*</span></label>
                                             <input asp-for="phone" type="tel" pattern="\d{10}" maxlength="10" minlength="10" class="form-control" id="Phone no." placeholder="Enter Your Mobile No." required>
@@ -123,9 +132,6 @@
                                             </div>
                                         </div>
 
-
-
-
                                         <div class="mb-4">
                                             <p class="mb-0 fs-12 text-muted fst-italic">By registering you agree to the Ecomm <a href="#" class="text-primary text-decoration-underline fst-normal fw-medium">Terms of Use</a></p>
                                         </div>
@@ -142,20 +148,7 @@
                                             <button class="btn btn-success w-100" type="submit">Sign Up</button>
                                         </div>
 
-                                        @*  <div class="mt-4 text-center">
-                                        <div class="signin-other-title">
-                                        <h5 class="fs-13 mb-4 title text-muted">Create account with</h5>
-                                        </div>
-
-                                        <div>
-                                        <button type="button" class="btn btn-primary btn-icon waves-effect waves-light"><i class="ri-facebook-fill fs-16"></i></button>
-                                        <button type="button" class="btn btn-danger btn-icon waves-effect waves-light"><i class="ri-google-fill fs-16"></i></button>
-                                        <button type="button" class="btn btn-dark btn-icon waves-effect waves-light"><i class="ri-github-fill fs-16"></i></button>
-                                        <button type="button" class="btn btn-info btn-icon waves-effect waves-light"><i class="ri-twitter-fill fs-16"></i></button>
-                                        </div>
-                                        </div> *@
                                     </form>
-
                                 </div>
                             </div>
                             <!-- end card body -->
@@ -165,7 +158,6 @@
                         <div class="mt-4 text-center">
                             <p class="mb-0">Already have an account ? <a asp-action="Login" class="fw-semibold text-primary text-decoration-underline"> Signin </a> </p>
                         </div>
-
                     </div>
                 </div>
                 <!-- end row -->
@@ -181,19 +173,45 @@
     <script>
         @if (TempData["msg"] != null && TempData["status"] != null)
         {
-                <text>
-                    let status = '@TempData["status"]';
-                    let message = '@TempData["msg"]';
+                    <text>
+                        let status = '@TempData["status"]';
+                        let message = '@TempData["msg"]';
 
-                    Swal.fire({
-                        icon: status,
-                        title: status === 'success' ? 'Registration Successful' : 'Registration Failed',
-                        text: message,
-                        confirmButtonColor: '#3085d6'
-                    });
-                </text>
+                        Swal.fire({
+                            icon: status,
+                            title: status === 'success' ? 'Registration Successful' : 'Registration Failed',
+                            text: message,
+                            confirmButtonColor: '#3085d6'
+                        });
+                    </text>
         }
     </script>
+
+    <script>
+        document.getElementById("sendOtpBtn").addEventListener("click", function () {
+            var email = document.getElementById("email").value;
+            if (!email) {
+                alert("Please enter your email first.");
+                return;
+            }
+
+            fetch('/UserAuthentication/GenerateOtp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(email)
+            })
+                .then(response => {
+                    if (response.ok) {
+                        alert("OTP sent to your email.");
+                        document.getElementById("otpSection").style.display = "block"; // show OTP input
+                    } else {
+                        alert("Failed to send OTP.");
+                    }
+                })
+
+        });
+    </script>
+
     <script src="~/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="~/assets/libs/simplebar/simplebar.min.js"></script>
     <script src="~/assets/libs/node-waves/waves.min.js"></script>
@@ -211,6 +229,3 @@
     <script src="~/assets/js/pages/passowrd-create.init.js"></script>
 </body>
 
-
-<!-- Mirrored from themesbrand.com/velzon/html/saas/auth-signup-basic.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 09 Apr 2024 11:42:20 GMT -->
-</html>

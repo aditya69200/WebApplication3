@@ -22,6 +22,8 @@ namespace WebApplication3.Models.Domain.Dto
         public string phone { get; set; }
         [Required]
         public string ?role { get; set; }
-       
+
+        public string? Otp { get; set; }
+
     }
 }

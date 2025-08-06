@@ -4,6 +4,7 @@ using WebApplication3.Controllers;
 using WebApplication3.Models.Domain.Dto;
 using WebApplication3.Repositories.Abstract;
 using WebApplication3.Repositories.Implementation;
+using WebApplication3.Repositories.OTPService;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +32,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LoginPath = "/UserAuthentication/Login"; // optional
     options.AccessDeniedPath = "/Account/AccessDenied"; // optional
 });
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<OtpService>();
 var app = builder.Build();
 if (!app.Environment.IsDevelopment())
 {
