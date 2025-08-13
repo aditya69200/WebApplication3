@@ -838,7 +838,7 @@ wwwroot\assets\libs\sweetalert2\sweetalert2.min.js
 wwwroot\assets\libs\swiper\swiper-bundle.min.css
 wwwroot\assets\libs\swiper\swiper-bundle.min.js
 wwwroot\assets\libs\wnumb\wNumb.min.js
-wwwroot\assets\Logos\Pcomm-Logo.png
+wwwroot\assets\Logos\PPL.png
 wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\js\site.js
