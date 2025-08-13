@@ -16,6 +16,7 @@ D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Identi
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Razor.Language.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.Bcl.AsyncInterfaces.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.Bcl.Cryptography.dll
+D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.Bcl.Memory.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.Build.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.Build.Framework.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Microsoft.CodeAnalysis.AnalyzerUtilities.dll
@@ -88,6 +89,7 @@ D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\System.Memory.Data.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\System.Reflection.MetadataLoadContext.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\System.Security.Cryptography.Pkcs.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\System.Security.Cryptography.ProtectedData.dll
+D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\Twilio.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\af\Humanizer.resources.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\ar\Humanizer.resources.dll
 D:\abc\WebApplication3\obj\Release\net8.0\PubTmp\Out\az\Humanizer.resources.dll

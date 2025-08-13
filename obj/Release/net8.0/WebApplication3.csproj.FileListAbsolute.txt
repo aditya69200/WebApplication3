@@ -278,3 +278,5 @@ D:\abc\WebApplication3\obj\Release\net8.0\refint\WebApplication3.dll
 D:\abc\WebApplication3\obj\Release\net8.0\WebApplication3.pdb
 D:\abc\WebApplication3\obj\Release\net8.0\WebApplication3.genruntimeconfig.cache
 D:\abc\WebApplication3\obj\Release\net8.0\ref\WebApplication3.dll
+D:\abc\WebApplication3\bin\Release\net8.0\Microsoft.Bcl.Memory.dll
+D:\abc\WebApplication3\bin\Release\net8.0\Twilio.dll
