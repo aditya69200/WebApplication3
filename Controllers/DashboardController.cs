@@ -55,73 +55,60 @@ namespace WebApplication3.Controllers
 
             return View();
         }
+      
         [HttpPost]
-        public IActionResult productmania()
+        public IActionResult ProductMania(int draw, int start, int length, string search)
         {
-            var draw = Request.Query["draw"].FirstOrDefault();
-            var start = Request.Query["start"].FirstOrDefault();
-            var length = Request.Query["length"].FirstOrDefault();
-            var sortColumnIndex = Request.Query["order[0][column]"];
-            var sortColumn = Request.Query[$"columns[{sortColumnIndex}][data]"];
-            var sortDirection = Request.Query["order[0][dir]"].FirstOrDefault();
-            var searchValue = Request.Query["search[value]"].FirstOrDefault();
-
-            int pageSize = length != null ? Convert.ToInt32(length) : 10;
-            int skip = start != null ? Convert.ToInt32(start) : 0;
-
-            // Removed user-specific filter to get all products
-            var productQuery = _context.ProductMasterData.AsQueryable();
-
-            if (!string.IsNullOrEmpty(searchValue))
+            try
             {
-                productQuery = productQuery.Where(p =>
-                    p.ProductName.Contains(searchValue) ||
-                    p.Description.Contains(searchValue) ||
-                    p.Category.Contains(searchValue) ||
-                    p.Brand.Contains(searchValue)
-                );
-            }
+                // Base query
+                var query = _context.ProductMasterData.AsQueryable();
 
-            int recordsTotal = productQuery.Count();
-
-            if (!string.IsNullOrEmpty(sortColumn) && !string.IsNullOrEmpty(sortDirection))
-            {
-                try
+                // Apply search filter if provided
+                if (!string.IsNullOrEmpty(search))
                 {
-                    productQuery = productQuery.OrderBy($"{sortColumn} {sortDirection}");
+                    query = query.Where(p =>
+                        p.ProductName.Contains(search) ||
+                        p.Price.ToString().Contains(search));
                 }
-                catch
+
+                // Total records before filtering
+                int recordsTotal = _context.ProductMasterData.Count();
+
+                // Total records after filtering
+                int recordsFiltered = query.Count();
+
+                // Apply paging
+                var data = query
+                    .OrderBy(p => p.ProductId)
+                    .Skip(start)
+                    .Take(length)
+                    .Select(p => new
+                    {
+                        productId = p.ProductId,
+                        productName = p.ProductName,
+                        price = p.Price,
+                        picture = p.picture
+                    })
+                    .ToList();
+
+                // Return in DataTables format
+                return Json(new
                 {
-                    productQuery = productQuery.OrderBy(p => p.CreatedAt);
-                }
+                    draw = draw,
+                    recordsTotal = recordsTotal,
+                    recordsFiltered = recordsFiltered,
+                    data = data
+                });
             }
-            else
+            catch (Exception ex)
             {
-                productQuery = productQuery.OrderBy(p => p.CreatedAt);
+                return Json(new { error = ex.Message });
             }
-
-            var data = productQuery.Skip(skip).Take(pageSize).ToList();
-
-            return Json(new
-            {
-                draw = draw,
-                recordsFiltered = recordsTotal,
-                recordsTotal = recordsTotal,
-                data = data.Select(p => new {
-                    p.ProductId,
-                    p.ProductName,
-                    p.Description,
-                    p.Category,
-                    p.Brand,
-                    Price = p.Price.ToString("F2"),
-                    p.QuantityAvailable,
-                    IsActive = p.IsActive ? "Active" : "Inactive",
-                    p.CreatedAt,
-                    UpdatedAt = p.UpdatedAt?.ToString("dd-MM-yyyy") ?? "-",
-                    Picture = p.picture
-                })
-            });
         }
+
+
+
         public IActionResult ProductInfodata(int Productid)
         {
             var userId= _context.ProductMasterData.Where(p => p.ProductId == Productid).Select(p => p.UserId).FirstOrDefault();

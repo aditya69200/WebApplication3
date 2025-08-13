@@ -60,8 +60,19 @@ namespace WebApplication3.Controllers
             model.UserId = userId;
            // Set the user property if needed
             _context.ProductMasterData.Add(model);
-            await _context.SaveChangesAsync(); // Use async
-            return View(model);
+
+            int saveResult = await _context.SaveChangesAsync();
+
+            if (saveResult > 0)
+            {
+                TempData["SuccessMessage"] = "Product added successfully!";
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Product could not be added.";
+            }
+
+            return RedirectToAction("ProductAddForm");
         }
        public IActionResult ProductList()
         {
